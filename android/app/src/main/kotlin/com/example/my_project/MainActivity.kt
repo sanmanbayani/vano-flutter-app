@@ -1,4 +1,4 @@
-package com.mycompany.vanomvp
+package com.vano.app
 
 import io.flutter.embedding.android.FlutterActivity
 

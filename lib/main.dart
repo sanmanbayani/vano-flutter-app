@@ -12,6 +12,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'index.dart';
+import 'flutter_flow/revenue_cat_util.dart' as revenue_cat;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +23,13 @@ void main() async {
 
   final appState = FFAppState(); // Initialize FFAppState
   await appState.initializePersistedState();
+
+  await revenue_cat.initialize(
+    "",
+    "goog_COBiQrHgYPtQoIIWOgRtZFaafhg",
+    debugLogEnabled: true,
+    loadDataAfterLaunch: true,
+  );
 
   runApp(ChangeNotifierProvider(
     create: (context) => appState,
@@ -66,7 +74,9 @@ class _MyAppState extends State<MyApp> {
           .toList();
   late Stream<BaseAuthUser> userStream;
 
-  final authUserSub = authenticatedUserStream.listen((_) {});
+  final authUserSub = authenticatedUserStream.listen((user) {
+    revenue_cat.login(user?.uid);
+  });
 
   @override
   void initState() {
@@ -74,7 +84,7 @@ class _MyAppState extends State<MyApp> {
 
     _appStateNotifier = AppStateNotifier.instance;
     _router = createRouter(_appStateNotifier);
-    userStream = vanoMvpFirebaseUserStream()
+    userStream = vanoFirebaseUserStream()
       ..listen((user) {
         _appStateNotifier.update(user);
       });
@@ -100,7 +110,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      title: 'vano-mvp',
+      title: 'Vano',
       scrollBehavior: MyAppScrollBehavior(),
       localizationsDelegates: [
         GlobalMaterialLocalizations.delegate,
@@ -150,9 +160,10 @@ class _NavBarPageState extends State<NavBarPage> {
   Widget build(BuildContext context) {
     final tabs = {
       'AccountPage': AccountPageWidget(),
+      'HomePage': HomePageWidget(),
       'InterestsPage': InterestsPageWidget(),
       'MessagesListPage': MessagesListPageWidget(),
-      'HomePage': HomePageWidget(),
+      'BuilderHelpPage': BuilderHelpPageWidget(),
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
@@ -181,6 +192,14 @@ class _NavBarPageState extends State<NavBarPage> {
             tooltip: '',
           ),
           BottomNavigationBarItem(
+            icon: FaIcon(
+              FontAwesomeIcons.circleNotch,
+              size: 24.0,
+            ),
+            label: 'Discover',
+            tooltip: '',
+          ),
+          BottomNavigationBarItem(
             icon: Icon(
               Icons.people_outline,
               size: 24.0,
@@ -197,11 +216,11 @@ class _NavBarPageState extends State<NavBarPage> {
             tooltip: '',
           ),
           BottomNavigationBarItem(
-            icon: FaIcon(
-              FontAwesomeIcons.circleNotch,
+            icon: Icon(
+              Icons.build,
               size: 24.0,
             ),
-            label: 'Discover',
+            label: 'Builder Help',
             tooltip: '',
           )
         ],

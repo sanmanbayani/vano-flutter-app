@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.mycompany.vanomvp</string>
+	<string>com.vano.app</string>
 	<key>PROJECT_ID</key>
 	<string>vano-mvp-x8017u</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:848025161602:ios:73c13bef75266952e9c99b</string>
+	<string>1:848025161602:ios:d944f3308de44dfee9c99b</string>
 </dict>
 </plist>

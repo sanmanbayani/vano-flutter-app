@@ -5,8 +5,8 @@ import '../base_auth_user_provider.dart';
 
 export '../base_auth_user_provider.dart';
 
-class VanoMvpFirebaseUser extends BaseAuthUser {
-  VanoMvpFirebaseUser(this.user);
+class VanoFirebaseUser extends BaseAuthUser {
+  VanoFirebaseUser(this.user);
   User? user;
   bool get loggedIn => user != null;
 
@@ -58,17 +58,17 @@ class VanoMvpFirebaseUser extends BaseAuthUser {
 
   static BaseAuthUser fromUserCredential(UserCredential userCredential) =>
       fromFirebaseUser(userCredential.user);
-  static BaseAuthUser fromFirebaseUser(User? user) => VanoMvpFirebaseUser(user);
+  static BaseAuthUser fromFirebaseUser(User? user) => VanoFirebaseUser(user);
 }
 
-Stream<BaseAuthUser> vanoMvpFirebaseUserStream() => FirebaseAuth.instance
+Stream<BaseAuthUser> vanoFirebaseUserStream() => FirebaseAuth.instance
         .authStateChanges()
         .debounce((user) => user == null && !loggedIn
             ? TimerStream(true, const Duration(seconds: 1))
             : Stream.value(user))
         .map<BaseAuthUser>(
       (user) {
-        currentUser = VanoMvpFirebaseUser(user);
+        currentUser = VanoFirebaseUser(user);
         return currentUser!;
       },
     );

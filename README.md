@@ -1,4 +1,4 @@
-# vano-mvp
+# Vano
 
 A new Flutter project.
 

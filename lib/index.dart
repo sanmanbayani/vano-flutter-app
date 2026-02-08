@@ -27,3 +27,7 @@ export '/messages_pages/messages_list_page/messages_list_page_widget.dart'
 export '/acconut_pages/profile_edit_page/profile_edit_page_widget.dart'
     show ProfileEditPageWidget;
 export '/home_pages/home_page/home_page_widget.dart' show HomePageWidget;
+export '/builder_help_page/builder_help_page_widget.dart'
+    show BuilderHelpPageWidget;
+export '/builder_help_subscribe_page/builder_help_subscribe_page_widget.dart'
+    show BuilderHelpSubscribePageWidget;
