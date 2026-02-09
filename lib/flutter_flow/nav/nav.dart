@@ -181,11 +181,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => params.isEmpty
               ? NavBarPage(initialPage: 'BuilderHelpPage')
               : BuilderHelpPageWidget(),
-        ),
-        FFRoute(
-          name: BuilderHelpSubscribePageWidget.routeName,
-          path: BuilderHelpSubscribePageWidget.routePath,
-          builder: (context, params) => BuilderHelpSubscribePageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

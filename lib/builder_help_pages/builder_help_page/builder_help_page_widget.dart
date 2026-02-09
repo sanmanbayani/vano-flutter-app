@@ -1,6 +1,7 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/home_pages/bottomsheets/paywall_bottomsheet/paywall_bottomsheet_widget.dart';
 import '/flutter_flow/revenue_cat_util.dart' as revenue_cat;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -218,10 +219,47 @@ class _BuilderHelpPageWidgetState extends State<BuilderHelpPageWidget> {
                           ),
                           FFButtonWidget(
                             onPressed: () async {
-                              final isEntitled =
-                                  await revenue_cat.isEntitled('') ?? false;
+                              final isEntitled = await revenue_cat
+                                      .isEntitled('builder_help_access') ??
+                                  false;
                               if (!isEntitled) {
                                 await revenue_cat.loadOfferings();
+                              }
+
+                              if (isEntitled) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'You are already a subscriber',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    duration: Duration(milliseconds: 4000),
+                                    backgroundColor: Color(0xFF181818),
+                                  ),
+                                );
+                              } else {
+                                await showModalBottomSheet(
+                                  isScrollControlled: true,
+                                  backgroundColor: Colors.transparent,
+                                  enableDrag: false,
+                                  context: context,
+                                  builder: (context) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        FocusScope.of(context).unfocus();
+                                        FocusManager.instance.primaryFocus
+                                            ?.unfocus();
+                                      },
+                                      child: Padding(
+                                        padding:
+                                            MediaQuery.viewInsetsOf(context),
+                                        child: PaywallBottomsheetWidget(),
+                                      ),
+                                    );
+                                  },
+                                ).then((value) => safeSetState(() {}));
                               }
                             },
                             text: 'Subscribe Now',

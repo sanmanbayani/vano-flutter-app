@@ -101,6 +101,31 @@ class UsersRecord extends FirestoreRecord {
   String get travellingNow => _travellingNow ?? '';
   bool hasTravellingNow() => _travellingNow != null;
 
+  // "bio" field.
+  String? _bio;
+  String get bio => _bio ?? '';
+  bool hasBio() => _bio != null;
+
+  // "activities" field.
+  List<String>? _activities;
+  List<String> get activities => _activities ?? const [];
+  bool hasActivities() => _activities != null;
+
+  // "pet_preference" field.
+  String? _petPreference;
+  String get petPreference => _petPreference ?? '';
+  bool hasPetPreference() => _petPreference != null;
+
+  // "photo_2" field.
+  String? _photo2;
+  String get photo2 => _photo2 ?? '';
+  bool hasPhoto2() => _photo2 != null;
+
+  // "photo_3" field.
+  String? _photo3;
+  String get photo3 => _photo3 ?? '';
+  bool hasPhoto3() => _photo3 != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -119,6 +144,11 @@ class UsersRecord extends FirestoreRecord {
     _photoUrl = snapshotData['photo_url'] as String?;
     _photo1 = snapshotData['photo_1'] as String?;
     _travellingNow = snapshotData['travelling_now'] as String?;
+    _bio = snapshotData['bio'] as String?;
+    _activities = getDataList(snapshotData['activities']);
+    _petPreference = snapshotData['pet_preference'] as String?;
+    _photo2 = snapshotData['photo_2'] as String?;
+    _photo3 = snapshotData['photo_3'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -171,6 +201,10 @@ Map<String, dynamic> createUsersRecordData({
   String? photoUrl,
   String? photo1,
   String? travellingNow,
+  String? bio,
+  String? petPreference,
+  String? photo2,
+  String? photo3,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -190,6 +224,10 @@ Map<String, dynamic> createUsersRecordData({
       'photo_url': photoUrl,
       'photo_1': photo1,
       'travelling_now': travellingNow,
+      'bio': bio,
+      'pet_preference': petPreference,
+      'photo_2': photo2,
+      'photo_3': photo3,
     }.withoutNulls,
   );
 
@@ -218,7 +256,12 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.uid == e2?.uid &&
         e1?.photoUrl == e2?.photoUrl &&
         e1?.photo1 == e2?.photo1 &&
-        e1?.travellingNow == e2?.travellingNow;
+        e1?.travellingNow == e2?.travellingNow &&
+        e1?.bio == e2?.bio &&
+        listEquality.equals(e1?.activities, e2?.activities) &&
+        e1?.petPreference == e2?.petPreference &&
+        e1?.photo2 == e2?.photo2 &&
+        e1?.photo3 == e2?.photo3;
   }
 
   @override
@@ -239,7 +282,12 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.uid,
         e?.photoUrl,
         e?.photo1,
-        e?.travellingNow
+        e?.travellingNow,
+        e?.bio,
+        e?.activities,
+        e?.petPreference,
+        e?.photo2,
+        e?.photo3
       ]);
 
   @override

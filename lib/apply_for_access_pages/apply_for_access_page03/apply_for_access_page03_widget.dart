@@ -9,7 +9,6 @@ import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'apply_for_access_page03_model.dart';
 export 'apply_for_access_page03_model.dart';
 
@@ -48,8 +47,6 @@ class _ApplyForAccessPage03WidgetState
 
   @override
   Widget build(BuildContext context) {
-    context.watch<FFAppState>();
-
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -263,7 +260,6 @@ class _ApplyForAccessPage03WidgetState
                                 await currentUserReference!.update({
                                   ...createUsersRecordData(
                                     isApplied: true,
-                                    age: FFAppState().ageTemp,
                                   ),
                                   ...mapToFirestore(
                                     {

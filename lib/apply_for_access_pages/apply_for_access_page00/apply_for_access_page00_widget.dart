@@ -52,7 +52,7 @@ class _ApplyForAccessPage00WidgetState
         key: scaffoldKey,
         backgroundColor: Color(0xFF020202),
         appBar: AppBar(
-          backgroundColor: Colors.black,
+          backgroundColor: Colors.transparent,
           automaticallyImplyLeading: false,
           leading: FlutterFlowIconButton(
             borderColor: Colors.transparent,
@@ -69,12 +69,12 @@ class _ApplyForAccessPage00WidgetState
             },
           ),
           actions: [],
-          centerTitle: false,
           elevation: 2.0,
         ),
         body: SafeArea(
           top: true,
           child: Container(
+            height: double.infinity,
             decoration: BoxDecoration(),
             child: Padding(
               padding: EdgeInsetsDirectional.fromSTEB(24.0, 24.0, 24.0, 24.0),

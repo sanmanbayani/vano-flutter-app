@@ -1,4 +1,3 @@
-import 'package:provider/provider.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -21,9 +20,6 @@ void main() async {
 
   await initFirebase();
 
-  final appState = FFAppState(); // Initialize FFAppState
-  await appState.initializePersistedState();
-
   await revenue_cat.initialize(
     "",
     "goog_COBiQrHgYPtQoIIWOgRtZFaafhg",
@@ -31,10 +27,7 @@ void main() async {
     loadDataAfterLaunch: true,
   );
 
-  runApp(ChangeNotifierProvider(
-    create: (context) => appState,
-    child: MyApp(),
-  ));
+  runApp(MyApp());
 }
 
 class MyApp extends StatefulWidget {

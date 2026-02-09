@@ -261,7 +261,7 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
                                         .bodyMedium
                                         .override(
                                           font: GoogleFonts.inter(
-                                            fontWeight: FontWeight.w200,
+                                            fontWeight: FontWeight.normal,
                                             fontStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMedium
@@ -270,7 +270,7 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
                                           color: FlutterFlowTheme.of(context)
                                               .secondaryBackground,
                                           letterSpacing: 0.0,
-                                          fontWeight: FontWeight.w200,
+                                          fontWeight: FontWeight.normal,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .bodyMedium
@@ -301,7 +301,7 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
                                       .bodyMedium
                                       .override(
                                         font: GoogleFonts.inter(
-                                          fontWeight: FontWeight.w200,
+                                          fontWeight: FontWeight.normal,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .bodyMedium
@@ -310,7 +310,7 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
                                         color: FlutterFlowTheme.of(context)
                                             .secondaryBackground,
                                         letterSpacing: 0.0,
-                                        fontWeight: FontWeight.w200,
+                                        fontWeight: FontWeight.normal,
                                         fontStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .fontStyle,
@@ -339,7 +339,7 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
                                       .bodyMedium
                                       .override(
                                         font: GoogleFonts.inter(
-                                          fontWeight: FontWeight.w200,
+                                          fontWeight: FontWeight.normal,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .bodyMedium
@@ -348,7 +348,7 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
                                         color: FlutterFlowTheme.of(context)
                                             .secondaryBackground,
                                         letterSpacing: 0.0,
-                                        fontWeight: FontWeight.w200,
+                                        fontWeight: FontWeight.normal,
                                         fontStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .fontStyle,
@@ -383,7 +383,7 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
                                       .bodyMedium
                                       .override(
                                         font: GoogleFonts.inter(
-                                          fontWeight: FontWeight.w200,
+                                          fontWeight: FontWeight.normal,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .bodyMedium
@@ -392,7 +392,7 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
                                         color: FlutterFlowTheme.of(context)
                                             .secondaryBackground,
                                         letterSpacing: 0.0,
-                                        fontWeight: FontWeight.w200,
+                                        fontWeight: FontWeight.normal,
                                         fontStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .fontStyle,

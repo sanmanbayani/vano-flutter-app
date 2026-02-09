@@ -595,7 +595,7 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                                                 MediaQuery.viewInsetsOf(context),
                                                                             child:
                                                                                 Container(
-                                                                              height: 80.0,
+                                                                              height: MediaQuery.sizeOf(context).height * 0.7,
                                                                               child: ViewProfileBottomsheetWidget(
                                                                                 userRef: listViewInterestsRecord.fromUserRef == currentUserReference ? listViewInterestsRecord.toUserRef! : listViewInterestsRecord.fromUserRef!,
                                                                               ),
@@ -1118,7 +1118,7 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                                           child:
                                                                               Container(
                                                                             height:
-                                                                                80.0,
+                                                                                MediaQuery.sizeOf(context).height * 0.7,
                                                                             child:
                                                                                 ViewProfileBottomsheetWidget(
                                                                               userRef: listViewInterestsRecord.fromUserRef == currentUserReference ? listViewInterestsRecord.toUserRef! : listViewInterestsRecord.fromUserRef!,

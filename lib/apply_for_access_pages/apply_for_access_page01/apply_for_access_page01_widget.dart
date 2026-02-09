@@ -9,9 +9,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'apply_for_access_page01_model.dart';
 export 'apply_for_access_page01_model.dart';
 
@@ -38,12 +36,6 @@ class _ApplyForAccessPage01WidgetState
     super.initState();
     _model = createModel(context, () => ApplyForAccessPage01Model());
 
-    // On page load action.
-    SchedulerBinding.instance.addPostFrameCallback((_) async {
-      FFAppState().ageTemp = int.parse(_model.ageTextFieldTextController.text);
-      safeSetState(() {});
-    });
-
     _model.textController1 ??= TextEditingController(
         text: valueOrDefault(currentUserDocument?.firstName, ''));
     _model.textFieldFocusNode1 ??= FocusNode();
@@ -67,8 +59,6 @@ class _ApplyForAccessPage01WidgetState
 
   @override
   Widget build(BuildContext context) {
-    context.watch<FFAppState>();
-
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -867,9 +857,6 @@ class _ApplyForAccessPage01WidgetState
                           children: [
                             FFButtonWidget(
                               onPressed: () async {
-                                FFAppState().ageTemp = int.parse(
-                                    _model.ageTextFieldTextController.text);
-                                safeSetState(() {});
                                 {
                                   safeSetState(() =>
                                       _model.isDataUploading_userPhotoFirebase =
@@ -935,6 +922,8 @@ class _ApplyForAccessPage01WidgetState
                                     .update(createUsersRecordData(
                                   photo1:
                                       _model.uploadedFileUrl_userPhotoFirebase,
+                                  age: int.tryParse(
+                                      _model.ageTextFieldTextController.text),
                                 ));
 
                                 context.pushNamed(

@@ -1,39 +1,46 @@
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/index.dart';
 import 'profile_edit_page_widget.dart' show ProfileEditPageWidget;
 import 'package:flutter/material.dart';
 
 class ProfileEditPageModel extends FlutterFlowModel<ProfileEditPageWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for ChoiceChips widget.
-  FormFieldController<List<String>>? choiceChipsValueController1;
-  String? get choiceChipsValue1 =>
-      choiceChipsValueController1?.value?.firstOrNull;
-  set choiceChipsValue1(String? val) =>
-      choiceChipsValueController1?.value = val != null ? [val] : [];
-  // State field(s) for ChoiceChips widget.
-  FormFieldController<List<String>>? choiceChipsValueController2;
-  String? get choiceChipsValue2 =>
-      choiceChipsValueController2?.value?.firstOrNull;
-  set choiceChipsValue2(String? val) =>
-      choiceChipsValueController2?.value = val != null ? [val] : [];
-  // State field(s) for ChoiceChips widget.
-  FormFieldController<List<String>>? choiceChipsValueController3;
-  String? get choiceChipsValue3 =>
-      choiceChipsValueController3?.value?.firstOrNull;
-  set choiceChipsValue3(String? val) =>
-      choiceChipsValueController3?.value = val != null ? [val] : [];
-  // State field(s) for ChoiceChips widget.
-  FormFieldController<List<String>>? choiceChipsValueController4;
-  String? get choiceChipsValue4 =>
-      choiceChipsValueController4?.value?.firstOrNull;
-  set choiceChipsValue4(String? val) =>
-      choiceChipsValueController4?.value = val != null ? [val] : [];
+  // State field(s) for BioTextField widget.
+  FocusNode? bioTextFieldFocusNode;
+  TextEditingController? bioTextFieldTextController;
+  String? Function(BuildContext, String?)? bioTextFieldTextControllerValidator;
+  // State field(s) for IntentChips widget.
+  FormFieldController<List<String>>? intentChipsValueController;
+  List<String>? get intentChipsValues => intentChipsValueController?.value;
+  set intentChipsValues(List<String>? val) =>
+      intentChipsValueController?.value = val;
+  // State field(s) for LivingModeChips widget.
+  FormFieldController<List<String>>? livingModeChipsValueController;
+  String? get livingModeChipsValue =>
+      livingModeChipsValueController?.value?.firstOrNull;
+  set livingModeChipsValue(String? val) =>
+      livingModeChipsValueController?.value = val != null ? [val] : [];
+  // State field(s) for ActivitiesChips widget.
+  FormFieldController<List<String>>? activitiesChipsValueController;
+  List<String>? get activitiesChipsValues =>
+      activitiesChipsValueController?.value;
+  set activitiesChipsValues(List<String>? val) =>
+      activitiesChipsValueController?.value = val;
+  // State field(s) for PetPreferencesChip widget.
+  FormFieldController<List<String>>? petPreferencesChipValueController;
+  String? get petPreferencesChipValue =>
+      petPreferencesChipValueController?.value?.firstOrNull;
+  set petPreferencesChipValue(String? val) =>
+      petPreferencesChipValueController?.value = val != null ? [val] : [];
 
   @override
   void initState(BuildContext context) {}
 
   @override
-  void dispose() {}
+  void dispose() {
+    bioTextFieldFocusNode?.dispose();
+    bioTextFieldTextController?.dispose();
+  }
 }
