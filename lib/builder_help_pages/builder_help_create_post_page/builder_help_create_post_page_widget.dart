@@ -666,7 +666,7 @@ class _BuilderHelpCreatePostPageWidgetState
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                'Post created',
+                                'Post updated',
                                 style: TextStyle(
                                   color:
                                       FlutterFlowTheme.of(context).primaryText,
@@ -701,7 +701,7 @@ class _BuilderHelpCreatePostPageWidgetState
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                'Post updated',
+                                'Post created',
                                 style: TextStyle(
                                   color:
                                       FlutterFlowTheme.of(context).primaryText,
