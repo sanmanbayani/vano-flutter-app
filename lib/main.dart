@@ -156,7 +156,7 @@ class _NavBarPageState extends State<NavBarPage> {
       'HomePage': HomePageWidget(),
       'InterestsPage': InterestsPageWidget(),
       'MessagesListPage': MessagesListPageWidget(),
-      'BuilderHelpPage': BuilderHelpPageWidget(),
+      'BuilderHelpFeedPage': BuilderHelpFeedPageWidget(),
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 

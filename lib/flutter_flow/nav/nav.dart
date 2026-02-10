@@ -176,11 +176,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : HomePageWidget(),
         ),
         FFRoute(
-          name: BuilderHelpPageWidget.routeName,
-          path: BuilderHelpPageWidget.routePath,
+          name: BuilderHelpFeedPageWidget.routeName,
+          path: BuilderHelpFeedPageWidget.routePath,
           builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'BuilderHelpPage')
-              : BuilderHelpPageWidget(),
+              ? NavBarPage(initialPage: 'BuilderHelpFeedPage')
+              : BuilderHelpFeedPageWidget(),
         ),
         FFRoute(
           name: ChatPageWidget.routeName,
@@ -191,6 +191,23 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               ParamType.DocumentReference,
               isList: false,
               collectionNamePath: ['chats'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: BuilderHelpMyPostPageWidget.routeName,
+          path: BuilderHelpMyPostPageWidget.routePath,
+          builder: (context, params) => BuilderHelpMyPostPageWidget(),
+        ),
+        FFRoute(
+          name: BuilderHelpCreatePostPageWidget.routeName,
+          path: BuilderHelpCreatePostPageWidget.routePath,
+          builder: (context, params) => BuilderHelpCreatePostPageWidget(
+            postRef: params.getParam(
+              'postRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['builder_posts'],
             ),
           ),
         )

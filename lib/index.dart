@@ -27,6 +27,10 @@ export '/messages_pages/messages_list_page/messages_list_page_widget.dart'
 export '/acconut_pages/profile_edit_page/profile_edit_page_widget.dart'
     show ProfileEditPageWidget;
 export '/home_pages/home_page/home_page_widget.dart' show HomePageWidget;
-export '/builder_help_pages/builder_help_page/builder_help_page_widget.dart'
-    show BuilderHelpPageWidget;
+export '/builder_help_pages/builder_help_feed_page/builder_help_feed_page_widget.dart'
+    show BuilderHelpFeedPageWidget;
 export '/messages_pages/chat_page/chat_page_widget.dart' show ChatPageWidget;
+export '/builder_help_pages/builder_help_my_post_page/builder_help_my_post_page_widget.dart'
+    show BuilderHelpMyPostPageWidget;
+export '/builder_help_pages/builder_help_create_post_page/builder_help_create_post_page_widget.dart'
+    show BuilderHelpCreatePostPageWidget;
