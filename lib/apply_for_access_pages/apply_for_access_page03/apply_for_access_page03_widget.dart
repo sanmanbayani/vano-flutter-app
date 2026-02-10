@@ -260,6 +260,7 @@ class _ApplyForAccessPage03WidgetState
                                 await currentUserReference!.update({
                                   ...createUsersRecordData(
                                     isApplied: true,
+                                    isApproved: true,
                                   ),
                                   ...mapToFirestore(
                                     {

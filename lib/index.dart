@@ -29,3 +29,4 @@ export '/acconut_pages/profile_edit_page/profile_edit_page_widget.dart'
 export '/home_pages/home_page/home_page_widget.dart' show HomePageWidget;
 export '/builder_help_pages/builder_help_page/builder_help_page_widget.dart'
     show BuilderHelpPageWidget;
+export '/messages_pages/chat_page/chat_page_widget.dart' show ChatPageWidget;

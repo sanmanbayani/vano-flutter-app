@@ -66,7 +66,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
               size: 30.0,
             ),
             onPressed: () async {
-              context.pop();
+              context.goNamed(AccountPageWidget.routeName);
             },
           ),
           title: Padding(
@@ -103,11 +103,13 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                   },
                   text: 'Edit',
                   options: FFButtonOptions(
+                    width: 70.0,
                     height: 32.0,
                     padding: EdgeInsets.all(8.0),
+                    iconAlignment: IconAlignment.start,
                     iconPadding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                    color: Color(0xFF333333),
+                    color: Color(0xFF171717),
                     textStyle: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.inter(
                             fontWeight: FlutterFlowTheme.of(context)
@@ -156,18 +158,24 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                AuthUserStreamWidget(
-                                  builder: (context) => ClipRRect(
-                                    borderRadius: BorderRadius.circular(12.0),
-                                    child: Image.network(
-                                      valueOrDefault(
-                                          currentUserDocument?.photo1, ''),
-                                      width: 200.0,
-                                      height: 280.0,
-                                      fit: BoxFit.cover,
+                                Container(
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFF131313),
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                  child: AuthUserStreamWidget(
+                                    builder: (context) => ClipRRect(
+                                      borderRadius: BorderRadius.circular(12.0),
+                                      child: Image.network(
+                                        valueOrDefault(
+                                            currentUserDocument?.photo1, ''),
+                                        width: 201.1,
+                                        height: 280.0,
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -175,29 +183,67 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                   mainAxisSize: MainAxisSize.max,
                                   children: [
                                     Container(
-                                      decoration: BoxDecoration(),
-                                      child: ClipRRect(
+                                      width: MediaQuery.sizeOf(context).width *
+                                          0.3,
+                                      height:
+                                          MediaQuery.sizeOf(context).height *
+                                              0.16,
+                                      decoration: BoxDecoration(
+                                        color: Color(0xFF131313),
                                         borderRadius:
-                                            BorderRadius.circular(12.0),
-                                        child: Image.network(
-                                          'https://images.unsplash.com/photo-1630235745993-df565625fff0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzAzMjM5Mzh8&ixlib=rb-4.1.0&q=80&w=1080',
-                                          width: 120.0,
-                                          height: 130.0,
-                                          fit: BoxFit.cover,
-                                        ),
+                                            BorderRadius.circular(8.0),
+                                      ),
+                                      child: Stack(
+                                        alignment:
+                                            AlignmentDirectional(0.0, 0.0),
+                                        children: [
+                                          AuthUserStreamWidget(
+                                            builder: (context) => ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                              child: Image.network(
+                                                valueOrDefault(
+                                                    currentUserDocument?.photo2,
+                                                    ''),
+                                                width: 120.0,
+                                                height: 130.0,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                     Container(
-                                      decoration: BoxDecoration(),
-                                      child: ClipRRect(
+                                      width: MediaQuery.sizeOf(context).width *
+                                          0.3,
+                                      height:
+                                          MediaQuery.sizeOf(context).height *
+                                              0.16,
+                                      decoration: BoxDecoration(
+                                        color: Color(0xFF131313),
                                         borderRadius:
-                                            BorderRadius.circular(12.0),
-                                        child: Image.network(
-                                          'https://images.unsplash.com/photo-1575430232936-f06cb6c9f4f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzAzMjM5Mzl8&ixlib=rb-4.1.0&q=80&w=1080',
-                                          width: 120.0,
-                                          height: 130.0,
-                                          fit: BoxFit.cover,
-                                        ),
+                                            BorderRadius.circular(8.0),
+                                      ),
+                                      child: Stack(
+                                        alignment:
+                                            AlignmentDirectional(0.0, 0.0),
+                                        children: [
+                                          AuthUserStreamWidget(
+                                            builder: (context) => ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                              child: Image.network(
+                                                valueOrDefault(
+                                                    currentUserDocument?.photo3,
+                                                    ''),
+                                                width: 120.0,
+                                                height: 130.0,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ].divide(SizedBox(height: 12.0)),

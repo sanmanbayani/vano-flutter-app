@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/upload_data.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -102,7 +103,7 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                   size: 30.0,
                 ),
                 onPressed: () async {
-                  context.pop();
+                  context.safePop();
                 },
               ),
               title: Padding(
@@ -154,9 +155,9 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                         onTap: () async {
                           await currentUserReference!.update({
                             ...createUsersRecordData(
-                              travellingNow: _model.livingModeChipsValue,
                               bio: _model.bioTextFieldTextController.text,
                               petPreference: _model.petPreferencesChipValue,
+                              livingMode: _model.livingModeChipsValue,
                             ),
                             ...mapToFirestore(
                               {
@@ -199,17 +200,18 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                             primary: false,
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
                                   children: [
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(12.0),
                                       child: Image.network(
                                         'https://images.unsplash.com/photo-1519895609939-d2a6491c1196?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzAzMjM5MzZ8&ixlib=rb-4.1.0&q=80&w=1080',
-                                        width: 200.0,
+                                        width: 201.07,
                                         height: 280.0,
                                         fit: BoxFit.cover,
                                       ),
@@ -217,24 +219,234 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                     Column(
                                       mainAxisSize: MainAxisSize.max,
                                       children: [
-                                        ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(12.0),
-                                          child: Image.network(
-                                            'https://images.unsplash.com/photo-1630235745993-df565625fff0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzAzMjM5Mzh8&ixlib=rb-4.1.0&q=80&w=1080',
-                                            width: 120.0,
-                                            height: 130.0,
-                                            fit: BoxFit.cover,
+                                        InkWell(
+                                          splashColor: Colors.transparent,
+                                          focusColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          onTap: () async {
+                                            final selectedMedia =
+                                                await selectMediaWithSourceBottomSheet(
+                                              context: context,
+                                              allowPhoto: true,
+                                            );
+                                            if (selectedMedia != null &&
+                                                selectedMedia.every((m) =>
+                                                    validateFileFormat(
+                                                        m.storagePath,
+                                                        context))) {
+                                              safeSetState(() => _model
+                                                      .isDataUploading_userPhotoLocal02 =
+                                                  true);
+                                              var selectedUploadedFiles =
+                                                  <FFUploadedFile>[];
+
+                                              try {
+                                                showUploadMessage(
+                                                  context,
+                                                  'Uploading file...',
+                                                  showLoading: true,
+                                                );
+                                                selectedUploadedFiles =
+                                                    selectedMedia
+                                                        .map((m) =>
+                                                            FFUploadedFile(
+                                                              name: m
+                                                                  .storagePath
+                                                                  .split('/')
+                                                                  .last,
+                                                              bytes: m.bytes,
+                                                              height: m
+                                                                  .dimensions
+                                                                  ?.height,
+                                                              width: m
+                                                                  .dimensions
+                                                                  ?.width,
+                                                              blurHash:
+                                                                  m.blurHash,
+                                                              originalFilename:
+                                                                  m.originalFilename,
+                                                            ))
+                                                        .toList();
+                                              } finally {
+                                                ScaffoldMessenger.of(context)
+                                                    .hideCurrentSnackBar();
+                                                _model.isDataUploading_userPhotoLocal02 =
+                                                    false;
+                                              }
+                                              if (selectedUploadedFiles
+                                                      .length ==
+                                                  selectedMedia.length) {
+                                                safeSetState(() {
+                                                  _model.uploadedLocalFile_userPhotoLocal02 =
+                                                      selectedUploadedFiles
+                                                          .first;
+                                                });
+                                                showUploadMessage(
+                                                    context, 'Success!');
+                                              } else {
+                                                safeSetState(() {});
+                                                showUploadMessage(context,
+                                                    'Failed to upload data');
+                                                return;
+                                              }
+                                            }
+                                          },
+                                          child: Container(
+                                            width: MediaQuery.sizeOf(context)
+                                                    .width *
+                                                0.3,
+                                            height: MediaQuery.sizeOf(context)
+                                                    .height *
+                                                0.16,
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFF131313),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                            child: Stack(
+                                              alignment: AlignmentDirectional(
+                                                  0.0, 0.0),
+                                              children: [
+                                                Icon(
+                                                  Icons.add_circle,
+                                                  color: Color(0xFF747474),
+                                                  size: 24.0,
+                                                ),
+                                                if ((_model.uploadedLocalFile_userPhotoLocal02
+                                                            .bytes?.isNotEmpty ??
+                                                        false))
+                                                  ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            12.0),
+                                                    child: Image.memory(
+                                                      _model.uploadedLocalFile_userPhotoLocal02
+                                                              .bytes ??
+                                                          Uint8List.fromList(
+                                                              []),
+                                                      width: 120.0,
+                                                      height: 130.0,
+                                                      fit: BoxFit.cover,
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
                                           ),
                                         ),
-                                        ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(12.0),
-                                          child: Image.network(
-                                            'https://images.unsplash.com/photo-1575430232936-f06cb6c9f4f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzAzMjM5Mzl8&ixlib=rb-4.1.0&q=80&w=1080',
-                                            width: 120.0,
-                                            height: 130.0,
-                                            fit: BoxFit.cover,
+                                        InkWell(
+                                          splashColor: Colors.transparent,
+                                          focusColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          onTap: () async {
+                                            final selectedMedia =
+                                                await selectMediaWithSourceBottomSheet(
+                                              context: context,
+                                              allowPhoto: true,
+                                            );
+                                            if (selectedMedia != null &&
+                                                selectedMedia.every((m) =>
+                                                    validateFileFormat(
+                                                        m.storagePath,
+                                                        context))) {
+                                              safeSetState(() => _model
+                                                      .isDataUploading_userPhotoLocal03 =
+                                                  true);
+                                              var selectedUploadedFiles =
+                                                  <FFUploadedFile>[];
+
+                                              try {
+                                                showUploadMessage(
+                                                  context,
+                                                  'Uploading file...',
+                                                  showLoading: true,
+                                                );
+                                                selectedUploadedFiles =
+                                                    selectedMedia
+                                                        .map((m) =>
+                                                            FFUploadedFile(
+                                                              name: m
+                                                                  .storagePath
+                                                                  .split('/')
+                                                                  .last,
+                                                              bytes: m.bytes,
+                                                              height: m
+                                                                  .dimensions
+                                                                  ?.height,
+                                                              width: m
+                                                                  .dimensions
+                                                                  ?.width,
+                                                              blurHash:
+                                                                  m.blurHash,
+                                                              originalFilename:
+                                                                  m.originalFilename,
+                                                            ))
+                                                        .toList();
+                                              } finally {
+                                                ScaffoldMessenger.of(context)
+                                                    .hideCurrentSnackBar();
+                                                _model.isDataUploading_userPhotoLocal03 =
+                                                    false;
+                                              }
+                                              if (selectedUploadedFiles
+                                                      .length ==
+                                                  selectedMedia.length) {
+                                                safeSetState(() {
+                                                  _model.uploadedLocalFile_userPhotoLocal03 =
+                                                      selectedUploadedFiles
+                                                          .first;
+                                                });
+                                                showUploadMessage(
+                                                    context, 'Success!');
+                                              } else {
+                                                safeSetState(() {});
+                                                showUploadMessage(context,
+                                                    'Failed to upload data');
+                                                return;
+                                              }
+                                            }
+                                          },
+                                          child: Container(
+                                            width: MediaQuery.sizeOf(context)
+                                                    .width *
+                                                0.3,
+                                            height: MediaQuery.sizeOf(context)
+                                                    .height *
+                                                0.16,
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFF131313),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                            child: Stack(
+                                              alignment: AlignmentDirectional(
+                                                  0.0, 0.0),
+                                              children: [
+                                                Icon(
+                                                  Icons.add_circle,
+                                                  color: Color(0xFF747474),
+                                                  size: 24.0,
+                                                ),
+                                                if ((_model.uploadedLocalFile_userPhotoLocal03
+                                                            .bytes?.isNotEmpty ??
+                                                        false))
+                                                  ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            12.0),
+                                                    child: Image.memory(
+                                                      _model.uploadedLocalFile_userPhotoLocal03
+                                                              .bytes ??
+                                                          Uint8List.fromList(
+                                                              []),
+                                                      width: 120.0,
+                                                      height: 130.0,
+                                                      fit: BoxFit.cover,
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ].divide(SizedBox(height: 12.0)),
