@@ -250,6 +250,23 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                     carouselUsersRecordList[carouselIndex];
                                 return Stack(
                                   children: [
+                                    Container(
+                                      decoration: BoxDecoration(),
+                                      child: ClipRRect(
+                                        borderRadius:
+                                            BorderRadius.circular(0.0),
+                                        child: CachedNetworkImage(
+                                          fadeInDuration:
+                                              Duration(milliseconds: 0),
+                                          fadeOutDuration:
+                                              Duration(milliseconds: 0),
+                                          imageUrl: carouselUsersRecord.photo1,
+                                          width: double.infinity,
+                                          height: double.infinity,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    ),
                                     Align(
                                       alignment: AlignmentDirectional(0.0, 1.0),
                                       child: Container(
@@ -648,23 +665,6 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                               ),
                                             ].divide(SizedBox(height: 4.0)),
                                           ),
-                                        ),
-                                      ),
-                                    ),
-                                    Container(
-                                      decoration: BoxDecoration(),
-                                      child: ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(0.0),
-                                        child: CachedNetworkImage(
-                                          fadeInDuration:
-                                              Duration(milliseconds: 0),
-                                          fadeOutDuration:
-                                              Duration(milliseconds: 0),
-                                          imageUrl: carouselUsersRecord.photo1,
-                                          width: double.infinity,
-                                          height: double.infinity,
-                                          fit: BoxFit.cover,
                                         ),
                                       ),
                                     ),
