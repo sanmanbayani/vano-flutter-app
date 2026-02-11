@@ -1,4 +1,3 @@
-import '/builder_help_pages/b_h_normal_card_component/b_h_normal_card_component_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
@@ -20,20 +19,13 @@ class BuilderHelpFeedPageModel
       choiceChipsValueController?.value?.firstOrNull;
   set choiceChipsValue(String? val) =>
       choiceChipsValueController?.value = val != null ? [val] : [];
-  // Model for BHNormalCardComponent component.
-  late BHNormalCardComponentModel bHNormalCardComponentModel;
 
   @override
-  void initState(BuildContext context) {
-    bHNormalCardComponentModel =
-        createModel(context, () => BHNormalCardComponentModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
     searchBarFieldFocusNode?.dispose();
     searchBarFieldTextController?.dispose();
-
-    bHNormalCardComponentModel.dispose();
   }
 }

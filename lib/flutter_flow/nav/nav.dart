@@ -202,7 +202,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: BuilderHelpCreatePostPageWidget.routeName,
           path: BuilderHelpCreatePostPageWidget.routePath,
-          builder: (context, params) => BuilderHelpCreatePostPageWidget(
+          builder: (context, params) => BuilderHelpCreatePostPageWidget(),
+        ),
+        FFRoute(
+          name: BuilderHelpEditPostPageWidget.routeName,
+          path: BuilderHelpEditPostPageWidget.routePath,
+          builder: (context, params) => BuilderHelpEditPostPageWidget(
             postRef: params.getParam(
               'postRef',
               ParamType.DocumentReference,

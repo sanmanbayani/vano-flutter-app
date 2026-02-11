@@ -34,3 +34,5 @@ export '/builder_help_pages/builder_help_my_post_page/builder_help_my_post_page_
     show BuilderHelpMyPostPageWidget;
 export '/builder_help_pages/builder_help_create_post_page/builder_help_create_post_page_widget.dart'
     show BuilderHelpCreatePostPageWidget;
+export '/builder_help_pages/builder_help_edit_post_page/builder_help_edit_post_page_widget.dart'
+    show BuilderHelpEditPostPageWidget;
