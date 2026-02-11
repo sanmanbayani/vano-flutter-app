@@ -139,7 +139,7 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                         Icon(
                           Icons.location_pin,
                           color: Colors.white,
-                          size: 24.0,
+                          size: 16.0,
                         ),
                         Text(
                           containerBuilderPostsRecord.locationLabel,
@@ -163,9 +163,18 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                                         .fontStyle,
                                   ),
                         ),
-                      ],
+                      ].divide(SizedBox(width: 4.0)),
                     ),
                   ],
+                ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8.0),
+                  child: Image.network(
+                    'https://picsum.photos/seed/439/600',
+                    width: 200.0,
+                    height: 200.0,
+                    fit: BoxFit.cover,
+                  ),
                 ),
                 Column(
                   mainAxisSize: MainAxisSize.max,
@@ -285,7 +294,11 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                       mainAxisSize: MainAxisSize.max,
                       children: [
                         Text(
-                          'Created on ${containerBuilderPostsRecord.createdTime?.toString()}',
+                          'Created on ${containerBuilderPostsRecord.createdTime?.toString()}'
+                              .maybeHandleOverflow(
+                            maxChars: 20,
+                            replacement: '…',
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.inter(
@@ -317,8 +330,8 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                           children: [
                             FFButtonWidget(
                               onPressed: () async {
-                                context.goNamed(
-                                  BuilderHelpCreatePostPageWidget.routeName,
+                                context.pushNamed(
+                                  BuilderHelpEditPostPageWidget.routeName,
                                   queryParameters: {
                                     'postRef': serializeParam(
                                       widget.postRef,

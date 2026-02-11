@@ -7,14 +7,15 @@ import 'package:flutter/material.dart';
 class ProfileEditPageModel extends FlutterFlowModel<ProfileEditPageWidget> {
   ///  State fields for stateful widgets in this page.
 
-  bool isDataUploading_userPhotoLocal02 = false;
-  FFUploadedFile uploadedLocalFile_userPhotoLocal02 =
-      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+  // State field(s) for ImageScrollPageview widget.
+  PageController? imageScrollPageviewController;
 
-  bool isDataUploading_userPhotoLocal03 = false;
-  FFUploadedFile uploadedLocalFile_userPhotoLocal03 =
-      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-
+  int get imageScrollPageviewCurrentIndex =>
+      imageScrollPageviewController != null &&
+              imageScrollPageviewController!.hasClients &&
+              imageScrollPageviewController!.page != null
+          ? imageScrollPageviewController!.page!.round()
+          : 0;
   // State field(s) for BioTextField widget.
   FocusNode? bioTextFieldFocusNode;
   TextEditingController? bioTextFieldTextController;

@@ -5,6 +5,10 @@ import 'package:flutter/material.dart';
 
 class BHNormalCardComponentModel
     extends FlutterFlowModel<BHNormalCardComponentWidget> {
+  ///  Local state fields for this component.
+
+  DocumentReference? postRef;
+
   ///  State fields for stateful widgets in this component.
 
   // State field(s) for ChoiceChips widget.

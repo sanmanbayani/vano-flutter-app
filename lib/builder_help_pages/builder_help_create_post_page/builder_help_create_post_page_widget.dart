@@ -7,19 +7,15 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'builder_help_create_post_page_model.dart';
 export 'builder_help_create_post_page_model.dart';
 
-/// BuilderHelpCreatePostPage
+/// BuilderHelpEditPostPage
 class BuilderHelpCreatePostPageWidget extends StatefulWidget {
-  const BuilderHelpCreatePostPageWidget({
-    super.key,
-    required this.postRef,
-  });
-
-  final DocumentReference? postRef;
+  const BuilderHelpCreatePostPageWidget({super.key});
 
   static String routeName = 'BuilderHelpCreatePostPage';
   static String routePath = '/builderHelpCreatePostPage';
@@ -80,7 +76,7 @@ class _BuilderHelpCreatePostPageWidgetState
               size: 30.0,
             ),
             onPressed: () async {
-              context.pop();
+              context.goNamed(BuilderHelpMyPostPageWidget.routeName);
             },
           ),
           title: Row(
@@ -530,8 +526,11 @@ class _BuilderHelpCreatePostPageWidgetState
                                 ChipData('Ventilation'),
                                 ChipData('Storage')
                               ],
-                              onChanged: (val) => safeSetState(
-                                  () => _model.tagsChipsValues = val),
+                              onChanged: (val) async {
+                                safeSetState(
+                                    () => _model.tagsChipsValues = val);
+                                safeSetState(() {});
+                              },
                               selectedChipStyle: ChipStyle(
                                 backgroundColor:
                                     FlutterFlowTheme.of(context).primary,
@@ -649,70 +648,41 @@ class _BuilderHelpCreatePostPageWidgetState
                         EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
                     child: FFButtonWidget(
                       onPressed: () async {
-                        if (widget.postRef != null) {
-                          await widget.postRef!.update({
-                            ...createBuilderPostsRecordData(
-                              title: _model.titleTextFieldTextController.text,
-                              description: _model
-                                  .descriptionTextFieldTextController.text,
-                            ),
-                            ...mapToFirestore(
-                              {
-                                'tags': _model.selectedTags,
-                              },
-                            ),
-                          });
-                          context.safePop();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Post updated',
-                                style: TextStyle(
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
-                                ),
+                        await BuilderPostsRecord.collection.doc().set({
+                          ...createBuilderPostsRecordData(
+                            userId: currentUserReference?.id,
+                            userName: currentUserDisplayName,
+                            userPhoto:
+                                valueOrDefault(currentUserDocument?.photo1, ''),
+                            title: _model.titleTextFieldTextController.text,
+                            description:
+                                _model.descriptionTextFieldTextController.text,
+                            locationLabel: _model.locationLabelValue.name,
+                            geoPoint: _model.locationLabelValue.latLng,
+                          ),
+                          ...mapToFirestore(
+                            {
+                              'tags': _model.selectedTags,
+                              'created_time': FieldValue.serverTimestamp(),
+                            },
+                          ),
+                        });
+
+                        context.goNamed(BuilderHelpMyPostPageWidget.routeName);
+
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Post created',
+                              style: TextStyle(
+                                color: FlutterFlowTheme.of(context).primaryText,
                               ),
-                              duration: Duration(milliseconds: 4000),
-                              backgroundColor:
-                                  FlutterFlowTheme.of(context).secondary,
                             ),
-                          );
-                        } else {
-                          await BuilderPostsRecord.collection.doc().set({
-                            ...createBuilderPostsRecordData(
-                              userId: currentUserReference?.id,
-                              userName: currentUserDisplayName,
-                              userPhoto: valueOrDefault(
-                                  currentUserDocument?.photo1, ''),
-                              title: _model.titleTextFieldTextController.text,
-                              description: _model
-                                  .descriptionTextFieldTextController.text,
-                              locationLabel: _model.locationLabelValue.name,
-                              geoPoint: _model.locationLabelValue.latLng,
-                            ),
-                            ...mapToFirestore(
-                              {
-                                'tags': _model.tagsChipsValues,
-                                'created_time': FieldValue.serverTimestamp(),
-                              },
-                            ),
-                          });
-                          context.safePop();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Post created',
-                                style: TextStyle(
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
-                                ),
-                              ),
-                              duration: Duration(milliseconds: 4000),
-                              backgroundColor:
-                                  FlutterFlowTheme.of(context).secondary,
-                            ),
-                          );
-                        }
+                            duration: Duration(milliseconds: 4000),
+                            backgroundColor:
+                                FlutterFlowTheme.of(context).secondary,
+                          ),
+                        );
                       },
                       text: 'Create Post',
                       options: FFButtonOptions(

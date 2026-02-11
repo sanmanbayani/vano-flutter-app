@@ -260,12 +260,9 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
 
                                                 return Container(
                                                   width: double.infinity,
-                                                  height: 162.49,
+                                                  height: 140.0,
                                                   decoration: BoxDecoration(
-                                                    color: Color(0xFF1A1A1A),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            12.0),
+                                                    color: Color(0xFF080808),
                                                   ),
                                                   child: Row(
                                                     mainAxisSize:
@@ -289,57 +286,6 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                               containerUsersRecord
                                                                   .photo1,
                                                             ).image,
-                                                          ),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                                      8.0),
-                                                        ),
-                                                        child: Align(
-                                                          alignment:
-                                                              AlignmentDirectional(
-                                                                  -1.0, -1.0),
-                                                          child: Padding(
-                                                            padding:
-                                                                EdgeInsetsDirectional
-                                                                    .fromSTEB(
-                                                                        16.0,
-                                                                        8.0,
-                                                                        0.0,
-                                                                        0.0),
-                                                            child: Text(
-                                                              '3 days ago',
-                                                              style: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .labelSmall
-                                                                  .override(
-                                                                    font: GoogleFonts
-                                                                        .inter(
-                                                                      fontWeight: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .labelSmall
-                                                                          .fontWeight,
-                                                                      fontStyle: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .labelSmall
-                                                                          .fontStyle,
-                                                                    ),
-                                                                    color: Color(
-                                                                        0xFF888888),
-                                                                    fontSize:
-                                                                        10.0,
-                                                                    letterSpacing:
-                                                                        0.0,
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelSmall
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelSmall
-                                                                        .fontStyle,
-                                                                  ),
-                                                            ),
                                                           ),
                                                         ),
                                                       ),
@@ -369,8 +315,7 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                                         .max,
                                                                 children: [
                                                                   Text(
-                                                                    containerUsersRecord
-                                                                        .displayName,
+                                                                    '${containerUsersRecord.firstName}, ',
                                                                     style: FlutterFlowTheme.of(
                                                                             context)
                                                                         .titleMedium
@@ -462,7 +407,7 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                                       ),
                                                                     ].divide(SizedBox(
                                                                         width:
-                                                                            4.0)),
+                                                                            2.0)),
                                                                   ),
                                                                   Row(
                                                                     mainAxisSize:
@@ -494,9 +439,11 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                                       ),
                                                                     ].divide(SizedBox(
                                                                         width:
-                                                                            4.0)),
+                                                                            2.0)),
                                                                   ),
-                                                                ],
+                                                                ].divide(SizedBox(
+                                                                    width:
+                                                                        4.0)),
                                                               ),
                                                               Row(
                                                                 mainAxisSize:
@@ -533,8 +480,9 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                                           0.0,
                                                                           0.0,
                                                                           0.0),
-                                                                      color: Color(
-                                                                          0xFF6C5CE7),
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .primary,
                                                                       textStyle: FlutterFlowTheme.of(
                                                                               context)
                                                                           .bodySmall
@@ -769,7 +717,7 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                       MainAxisAlignment.center,
                                                   children: [
                                                     Container(
-                                                      width: 122.3,
+                                                      width: 120.19,
                                                       height: double.infinity,
                                                       decoration: BoxDecoration(
                                                         color:
@@ -784,54 +732,6 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                         borderRadius:
                                                             BorderRadius
                                                                 .circular(8.0),
-                                                      ),
-                                                      child: Align(
-                                                        alignment:
-                                                            AlignmentDirectional(
-                                                                -1.0, -1.0),
-                                                        child: Padding(
-                                                          padding:
-                                                              EdgeInsetsDirectional
-                                                                  .fromSTEB(
-                                                                      16.0,
-                                                                      8.0,
-                                                                      0.0,
-                                                                      0.0),
-                                                          child: Text(
-                                                            '3 days ago',
-                                                            style: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .labelSmall
-                                                                .override(
-                                                                  font:
-                                                                      GoogleFonts
-                                                                          .inter(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelSmall
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelSmall
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  color: Color(
-                                                                      0xFF888888),
-                                                                  fontSize:
-                                                                      10.0,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelSmall
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .labelSmall
-                                                                      .fontStyle,
-                                                                ),
-                                                          ),
-                                                        ),
                                                       ),
                                                     ),
                                                     Expanded(
@@ -859,8 +759,7 @@ class _InterestsPageWidgetState extends State<InterestsPageWidget>
                                                                       .max,
                                                               children: [
                                                                 Text(
-                                                                  containerUsersRecord
-                                                                      .displayName,
+                                                                  '${containerUsersRecord.firstName}, ',
                                                                   style: FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleMedium
