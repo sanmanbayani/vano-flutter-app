@@ -1,19 +1,19 @@
 // Export pages
 export '/auth_pages/signup_page/signup_page_widget.dart' show SignupPageWidget;
 export '/auth_pages/login_page/login_page_widget.dart' show LoginPageWidget;
-export '/apply_for_access_pages/apply_for_access_page00/apply_for_access_page00_widget.dart'
-    show ApplyForAccessPage00Widget;
+export '/onboarding_pages/onboarding_page01/onboarding_page01_widget.dart'
+    show OnboardingPage01Widget;
 export '/auth_pages/splash_page/splash_page_widget.dart' show SplashPageWidget;
 export '/auth_pages/auth_redirect_page/auth_redirect_page_widget.dart'
     show AuthRedirectPageWidget;
-export '/apply_for_access_pages/apply_for_access_page01/apply_for_access_page01_widget.dart'
-    show ApplyForAccessPage01Widget;
+export '/onboarding_pages/onboarding_page02/onboarding_page02_widget.dart'
+    show OnboardingPage02Widget;
 export '/interest_pages/interests_page/interests_page_widget.dart'
     show InterestsPageWidget;
-export '/apply_for_access_pages/apply_for_access_page02/apply_for_access_page02_widget.dart'
-    show ApplyForAccessPage02Widget;
-export '/apply_for_access_pages/apply_for_access_page03/apply_for_access_page03_widget.dart'
-    show ApplyForAccessPage03Widget;
+export '/onboarding_pages/onboarding_page06/onboarding_page06_widget.dart'
+    show OnboardingPage06Widget;
+export '/onboarding_pages/onboarding_page07/onboarding_page07_widget.dart'
+    show OnboardingPage07Widget;
 export '/application_status_pages/application_received_page/application_received_page_widget.dart'
     show ApplicationReceivedPageWidget;
 export '/application_status_pages/application_under_review_page/application_under_review_page_widget.dart'
@@ -36,3 +36,9 @@ export '/builder_help_pages/builder_help_create_post_page/builder_help_create_po
     show BuilderHelpCreatePostPageWidget;
 export '/builder_help_pages/builder_help_edit_post_page/builder_help_edit_post_page_widget.dart'
     show BuilderHelpEditPostPageWidget;
+export '/onboarding_pages/onboarding_page04/onboarding_page04_widget.dart'
+    show OnboardingPage04Widget;
+export '/onboarding_pages/onboarding_page03/onboarding_page03_widget.dart'
+    show OnboardingPage03Widget;
+export '/onboarding_pages/onboarding_page05/onboarding_page05_widget.dart'
+    show OnboardingPage05Widget;

@@ -1,11 +1,10 @@
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
-import 'apply_for_access_page03_widget.dart' show ApplyForAccessPage03Widget;
+import 'onboarding_page07_widget.dart' show OnboardingPage07Widget;
 import 'package:flutter/material.dart';
 
-class ApplyForAccessPage03Model
-    extends FlutterFlowModel<ApplyForAccessPage03Widget> {
+class OnboardingPage07Model extends FlutterFlowModel<OnboardingPage07Widget> {
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for IntentChips widget.

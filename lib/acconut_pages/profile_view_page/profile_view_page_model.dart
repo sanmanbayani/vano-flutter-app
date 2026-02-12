@@ -7,14 +7,6 @@ import 'package:flutter/material.dart';
 class ProfileViewPageModel extends FlutterFlowModel<ProfileViewPageWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for PageView widget.
-  PageController? pageViewController;
-
-  int get pageViewCurrentIndex => pageViewController != null &&
-          pageViewController!.hasClients &&
-          pageViewController!.page != null
-      ? pageViewController!.page!.round()
-      : 0;
   // State field(s) for ChoiceChips widget.
   FormFieldController<List<String>>? choiceChipsValueController1;
   List<String>? get choiceChipsValues1 => choiceChipsValueController1?.value;

@@ -44,7 +44,7 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
             context.goNamed(ApplicationUnderReviewPageWidget.routeName);
           }
         } else {
-          context.goNamed(ApplyForAccessPage00Widget.routeName);
+          context.goNamed(OnboardingPage01Widget.routeName);
         }
       } else {
         context.goNamed(LoginPageWidget.routeName);

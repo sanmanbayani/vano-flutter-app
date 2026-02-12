@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
+import '/backend/schema/util/schema_util.dart';
 
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -35,11 +36,17 @@ class InterestsRecord extends FirestoreRecord {
   DateTime? get createdAt => _createdAt;
   bool hasCreatedAt() => _createdAt != null;
 
+  // "participants" field.
+  List<DocumentReference>? _participants;
+  List<DocumentReference> get participants => _participants ?? const [];
+  bool hasParticipants() => _participants != null;
+
   void _initializeFields() {
     _fromUserRef = snapshotData['fromUserRef'] as DocumentReference?;
     _toUserRef = snapshotData['toUserRef'] as DocumentReference?;
     _status = snapshotData['status'] as String?;
     _createdAt = snapshotData['createdAt'] as DateTime?;
+    _participants = getDataList(snapshotData['participants']);
   }
 
   static CollectionReference get collection =>
@@ -99,15 +106,17 @@ class InterestsRecordDocumentEquality implements Equality<InterestsRecord> {
 
   @override
   bool equals(InterestsRecord? e1, InterestsRecord? e2) {
+    const listEquality = ListEquality();
     return e1?.fromUserRef == e2?.fromUserRef &&
         e1?.toUserRef == e2?.toUserRef &&
         e1?.status == e2?.status &&
-        e1?.createdAt == e2?.createdAt;
+        e1?.createdAt == e2?.createdAt &&
+        listEquality.equals(e1?.participants, e2?.participants);
   }
 
   @override
-  int hash(InterestsRecord? e) => const ListEquality()
-      .hash([e?.fromUserRef, e?.toUserRef, e?.status, e?.createdAt]);
+  int hash(InterestsRecord? e) => const ListEquality().hash(
+      [e?.fromUserRef, e?.toUserRef, e?.status, e?.createdAt, e?.participants]);
 
   @override
   bool isValidKey(Object? o) => o is InterestsRecord;

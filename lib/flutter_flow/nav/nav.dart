@@ -96,9 +96,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => LoginPageWidget(),
         ),
         FFRoute(
-          name: ApplyForAccessPage00Widget.routeName,
-          path: ApplyForAccessPage00Widget.routePath,
-          builder: (context, params) => ApplyForAccessPage00Widget(),
+          name: OnboardingPage01Widget.routeName,
+          path: OnboardingPage01Widget.routePath,
+          builder: (context, params) => OnboardingPage01Widget(),
         ),
         FFRoute(
           name: SplashPageWidget.routeName,
@@ -111,9 +111,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => AuthRedirectPageWidget(),
         ),
         FFRoute(
-          name: ApplyForAccessPage01Widget.routeName,
-          path: ApplyForAccessPage01Widget.routePath,
-          builder: (context, params) => ApplyForAccessPage01Widget(),
+          name: OnboardingPage02Widget.routeName,
+          path: OnboardingPage02Widget.routePath,
+          builder: (context, params) => OnboardingPage02Widget(),
         ),
         FFRoute(
           name: InterestsPageWidget.routeName,
@@ -123,14 +123,14 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : InterestsPageWidget(),
         ),
         FFRoute(
-          name: ApplyForAccessPage02Widget.routeName,
-          path: ApplyForAccessPage02Widget.routePath,
-          builder: (context, params) => ApplyForAccessPage02Widget(),
+          name: OnboardingPage06Widget.routeName,
+          path: OnboardingPage06Widget.routePath,
+          builder: (context, params) => OnboardingPage06Widget(),
         ),
         FFRoute(
-          name: ApplyForAccessPage03Widget.routeName,
-          path: ApplyForAccessPage03Widget.routePath,
-          builder: (context, params) => ApplyForAccessPage03Widget(),
+          name: OnboardingPage07Widget.routeName,
+          path: OnboardingPage07Widget.routePath,
+          builder: (context, params) => OnboardingPage07Widget(),
         ),
         FFRoute(
           name: ApplicationReceivedPageWidget.routeName,
@@ -215,6 +215,21 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               collectionNamePath: ['builder_posts'],
             ),
           ),
+        ),
+        FFRoute(
+          name: OnboardingPage04Widget.routeName,
+          path: OnboardingPage04Widget.routePath,
+          builder: (context, params) => OnboardingPage04Widget(),
+        ),
+        FFRoute(
+          name: OnboardingPage03Widget.routeName,
+          path: OnboardingPage03Widget.routePath,
+          builder: (context, params) => OnboardingPage03Widget(),
+        ),
+        FFRoute(
+          name: OnboardingPage05Widget.routeName,
+          path: OnboardingPage05Widget.routePath,
+          builder: (context, params) => OnboardingPage05Widget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

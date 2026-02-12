@@ -2,7 +2,6 @@ import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
-import '/flutter_flow/flutter_flow_place_picker.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -10,31 +9,29 @@ import '/flutter_flow/upload_data.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'apply_for_access_page01_model.dart';
-export 'apply_for_access_page01_model.dart';
+import 'onboarding_page02_model.dart';
+export 'onboarding_page02_model.dart';
 
-/// ApplyForAccessPage01
-class ApplyForAccessPage01Widget extends StatefulWidget {
-  const ApplyForAccessPage01Widget({super.key});
+/// OnboardingPage02
+class OnboardingPage02Widget extends StatefulWidget {
+  const OnboardingPage02Widget({super.key});
 
-  static String routeName = 'ApplyForAccessPage01';
-  static String routePath = '/applyForAccessPage01';
+  static String routeName = 'OnboardingPage02';
+  static String routePath = '/onboardingPage02';
 
   @override
-  State<ApplyForAccessPage01Widget> createState() =>
-      _ApplyForAccessPage01WidgetState();
+  State<OnboardingPage02Widget> createState() => _OnboardingPage02WidgetState();
 }
 
-class _ApplyForAccessPage01WidgetState
-    extends State<ApplyForAccessPage01Widget> {
-  late ApplyForAccessPage01Model _model;
+class _OnboardingPage02WidgetState extends State<OnboardingPage02Widget> {
+  late OnboardingPage02Model _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => ApplyForAccessPage01Model());
+    _model = createModel(context, () => OnboardingPage02Model());
 
     _model.textController1 ??= TextEditingController(
         text: valueOrDefault(currentUserDocument?.firstName, ''));
@@ -767,89 +764,6 @@ class _ApplyForAccessPage01WidgetState
                                 ),
                               ].divide(SizedBox(height: 8.0)),
                             ),
-                            Column(
-                              mainAxisSize: MainAxisSize.max,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Text(
-                                  'Location',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                        color: Colors.white,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontStyle,
-                                      ),
-                                ),
-                                FlutterFlowPlacePicker(
-                                  iOSGoogleMapsApiKey: '',
-                                  androidGoogleMapsApiKey: '',
-                                  webGoogleMapsApiKey: '',
-                                  onSelect: (place) async {
-                                    safeSetState(
-                                        () => _model.placePickerValue = place);
-                                  },
-                                  defaultText: 'Get Current Location',
-                                  icon: Icon(
-                                    Icons.place,
-                                    color: FlutterFlowTheme.of(context).accent4,
-                                    size: 16.0,
-                                  ),
-                                  buttonOptions: FFButtonOptions(
-                                    width: 200.0,
-                                    height: 50.0,
-                                    color: Color(0xFF1A1A1A),
-                                    textAlign: TextAlign.start,
-                                    textStyle: FlutterFlowTheme.of(context)
-                                        .labelMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelMedium
-                                                    .fontStyle,
-                                          ),
-                                          color: FlutterFlowTheme.of(context)
-                                              .accent4,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .fontStyle,
-                                        ),
-                                    elevation: 0.0,
-                                    borderSide: BorderSide(
-                                      color: Colors.transparent,
-                                      width: 1.0,
-                                    ),
-                                    borderRadius: BorderRadius.circular(8.0),
-                                  ),
-                                ),
-                              ].divide(SizedBox(height: 8.0)),
-                            ),
                           ].divide(SizedBox(height: 16.0)),
                         ),
                         Column(
@@ -924,10 +838,12 @@ class _ApplyForAccessPage01WidgetState
                                       _model.uploadedFileUrl_userPhotoFirebase,
                                   age: int.tryParse(
                                       _model.ageTextFieldTextController.text),
+                                  firstName: _model.textController1.text,
+                                  lastName: _model.textController2.text,
                                 ));
 
                                 context.pushNamed(
-                                    ApplyForAccessPage02Widget.routeName);
+                                    OnboardingPage03Widget.routeName);
                               },
                               text: 'Continue',
                               options: FFButtonOptions(
@@ -959,41 +875,6 @@ class _ApplyForAccessPage01WidgetState
                                     ),
                                 elevation: 0.0,
                                 borderRadius: BorderRadius.circular(0.0),
-                              ),
-                            ),
-                            FFButtonWidget(
-                              onPressed: () {
-                                print('Button pressed ...');
-                              },
-                              text: 'Save as Draft',
-                              options: FFButtonOptions(
-                                width: double.infinity,
-                                height: 56.0,
-                                padding: EdgeInsets.all(8.0),
-                                iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
-                                color: Colors.black,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .titleMedium
-                                    .override(
-                                      font: GoogleFonts.interTight(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleMedium
-                                            .fontStyle,
-                                      ),
-                                      color: Colors.white,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleMedium
-                                          .fontStyle,
-                                    ),
-                                elevation: 0.0,
                               ),
                             ),
                           ].divide(SizedBox(height: 16.0)),
