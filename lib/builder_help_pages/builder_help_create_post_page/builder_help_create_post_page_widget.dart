@@ -1,12 +1,13 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
-import '/flutter_flow/flutter_flow_place_picker.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/upload_data.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -61,9 +62,9 @@ class _BuilderHelpCreatePostPageWidgetState
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Colors.black,
+        backgroundColor: FlutterFlowTheme.of(context).backgroundFill,
         appBar: AppBar(
-          backgroundColor: Colors.black,
+          backgroundColor: FlutterFlowTheme.of(context).backgroundFill,
           automaticallyImplyLeading: false,
           leading: FlutterFlowIconButton(
             borderColor: Colors.transparent,
@@ -138,18 +139,15 @@ class _BuilderHelpCreatePostPageWidgetState
                                   .bodyMedium
                                   .override(
                                     font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
+                                      fontWeight: FontWeight.w600,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .fontStyle,
                                     ),
                                     color: Colors.white,
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
+                                    fontWeight: FontWeight.w600,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
@@ -178,6 +176,7 @@ class _BuilderHelpCreatePostPageWidgetState
                                                   .labelMedium
                                                   .fontStyle,
                                         ),
+                                        color: Colors.white,
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .labelMedium
@@ -186,7 +185,8 @@ class _BuilderHelpCreatePostPageWidgetState
                                             .labelMedium
                                             .fontStyle,
                                       ),
-                                  hintText: 'Write a suitable post title',
+                                  hintText:
+                                      'e.g. Need help wiring 200W solar setup',
                                   hintStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
@@ -200,6 +200,7 @@ class _BuilderHelpCreatePostPageWidgetState
                                                   .labelMedium
                                                   .fontStyle,
                                         ),
+                                        color: Color(0xFF5E5E5E),
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .labelMedium
@@ -238,7 +239,10 @@ class _BuilderHelpCreatePostPageWidgetState
                                   ),
                                   filled: true,
                                   fillColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
+                                      .pillsDeselected,
+                                  contentPadding:
+                                      EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 20.0, 16.0, 20.0),
                                 ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
@@ -251,6 +255,7 @@ class _BuilderHelpCreatePostPageWidgetState
                                             .bodyMedium
                                             .fontStyle,
                                       ),
+                                      color: Colors.white,
                                       letterSpacing: 0.0,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .bodyMedium
@@ -274,23 +279,20 @@ class _BuilderHelpCreatePostPageWidgetState
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              'Description',
+                              'Details',
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
+                                      fontWeight: FontWeight.w600,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .fontStyle,
                                     ),
                                     color: Colors.white,
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
+                                    fontWeight: FontWeight.w600,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
@@ -320,6 +322,7 @@ class _BuilderHelpCreatePostPageWidgetState
                                                   .labelMedium
                                                   .fontStyle,
                                         ),
+                                        color: Colors.white,
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .labelMedium
@@ -329,7 +332,7 @@ class _BuilderHelpCreatePostPageWidgetState
                                             .fontStyle,
                                       ),
                                   hintText:
-                                      'Share your Van-build help details here',
+                                      'Explain your build challenge. What have you tried? What exactly do you need help with?',
                                   hintStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
@@ -343,6 +346,7 @@ class _BuilderHelpCreatePostPageWidgetState
                                                   .labelMedium
                                                   .fontStyle,
                                         ),
+                                        color: Color(0xFF5E5E5E),
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .labelMedium
@@ -381,7 +385,7 @@ class _BuilderHelpCreatePostPageWidgetState
                                   ),
                                   filled: true,
                                   fillColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
+                                      .pillsDeselected,
                                 ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
@@ -394,6 +398,7 @@ class _BuilderHelpCreatePostPageWidgetState
                                             .bodyMedium
                                             .fontStyle,
                                       ),
+                                      color: Color(0xFFE9E9E9),
                                       letterSpacing: 0.0,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .bodyMedium
@@ -418,101 +423,20 @@ class _BuilderHelpCreatePostPageWidgetState
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              'Location',
-                              style: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
-                                    color: Colors.white,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontStyle,
-                                  ),
-                            ),
-                            FlutterFlowPlacePicker(
-                              iOSGoogleMapsApiKey:
-                                  'AIzaSyD6N3FtW2hNckDSqwXjUWwNaei99XOnRsw',
-                              androidGoogleMapsApiKey:
-                                  'AIzaSyDGbih3wBuilGo0JFEjCxW0HRwq8G0IAms',
-                              webGoogleMapsApiKey:
-                                  'AIzaSyCVRZsWLhwgmq3V8Ev_p5e24opAblm8HPE',
-                              onSelect: (place) async {
-                                safeSetState(
-                                    () => _model.locationLabelValue = place);
-                              },
-                              defaultText: 'Select Location',
-                              icon: Icon(
-                                Icons.place,
-                                color: FlutterFlowTheme.of(context).info,
-                                size: 16.0,
-                              ),
-                              buttonOptions: FFButtonOptions(
-                                width: 200.0,
-                                height: 40.0,
-                                color: FlutterFlowTheme.of(context).primary,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .override(
-                                      font: GoogleFonts.interTight(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
-                                      color: FlutterFlowTheme.of(context).info,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                elevation: 0.0,
-                                borderSide: BorderSide(
-                                  color: Colors.transparent,
-                                  width: 1.0,
-                                ),
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
-                            ),
-                          ].divide(SizedBox(height: 16.0)),
-                        ),
-                        Column(
-                          mainAxisSize: MainAxisSize.max,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
                               'Tags',
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
+                                      fontWeight: FontWeight.w600,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .fontStyle,
                                     ),
                                     color: Colors.white,
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
+                                    fontWeight: FontWeight.w600,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
@@ -559,12 +483,13 @@ class _BuilderHelpCreatePostPageWidgetState
                                     ),
                                 iconColor: FlutterFlowTheme.of(context).info,
                                 iconSize: 16.0,
+                                labelPadding: EdgeInsetsDirectional.fromSTEB(
+                                    12.0, 4.0, 12.0, 4.0),
                                 elevation: 0.0,
-                                borderRadius: BorderRadius.circular(8.0),
+                                borderRadius: BorderRadius.circular(24.0),
                               ),
                               unselectedChipStyle: ChipStyle(
-                                backgroundColor: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
+                                backgroundColor: Color(0xFF131313),
                                 textStyle: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -576,8 +501,7 @@ class _BuilderHelpCreatePostPageWidgetState
                                             .bodyMedium
                                             .fontStyle,
                                       ),
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryText,
+                                      color: Color(0xFF929292),
                                       letterSpacing: 0.0,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .bodyMedium
@@ -589,8 +513,10 @@ class _BuilderHelpCreatePostPageWidgetState
                                 iconColor:
                                     FlutterFlowTheme.of(context).secondaryText,
                                 iconSize: 16.0,
+                                labelPadding: EdgeInsetsDirectional.fromSTEB(
+                                    12.0, 4.0, 12.0, 4.0),
                                 elevation: 0.0,
-                                borderRadius: BorderRadius.circular(8.0),
+                                borderRadius: BorderRadius.circular(24.0),
                               ),
                               chipSpacing: 8.0,
                               rowSpacing: 8.0,
@@ -610,38 +536,170 @@ class _BuilderHelpCreatePostPageWidgetState
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              'Photos',
+                              'Photo',
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
+                                      fontWeight: FontWeight.w600,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .fontStyle,
                                     ),
                                     color: Colors.white,
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
+                                    fontWeight: FontWeight.w600,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
                                   ),
                             ),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(8.0),
-                              child: Image.network(
-                                'https://picsum.photos/seed/19/600',
-                                width: 200.0,
-                                height: 200.0,
-                                fit: BoxFit.cover,
+                          ].divide(SizedBox(height: 16.0)),
+                        ),
+                        AuthUserStreamWidget(
+                          builder: (context) => InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              final selectedMedia =
+                                  await selectMediaWithSourceBottomSheet(
+                                context: context,
+                                allowPhoto: true,
+                              );
+                              if (selectedMedia != null &&
+                                  selectedMedia.every((m) => validateFileFormat(
+                                      m.storagePath, context))) {
+                                safeSetState(() => _model
+                                        .isDataUploading_builderPostPhotoLocal =
+                                    true);
+                                var selectedUploadedFiles = <FFUploadedFile>[];
+
+                                try {
+                                  showUploadMessage(
+                                    context,
+                                    'Uploading file...',
+                                    showLoading: true,
+                                  );
+                                  selectedUploadedFiles = selectedMedia
+                                      .map((m) => FFUploadedFile(
+                                            name: m.storagePath.split('/').last,
+                                            bytes: m.bytes,
+                                            height: m.dimensions?.height,
+                                            width: m.dimensions?.width,
+                                            blurHash: m.blurHash,
+                                            originalFilename:
+                                                m.originalFilename,
+                                          ))
+                                      .toList();
+                                } finally {
+                                  ScaffoldMessenger.of(context)
+                                      .hideCurrentSnackBar();
+                                  _model.isDataUploading_builderPostPhotoLocal =
+                                      false;
+                                }
+                                if (selectedUploadedFiles.length ==
+                                    selectedMedia.length) {
+                                  safeSetState(() {
+                                    _model.uploadedLocalFile_builderPostPhotoLocal =
+                                        selectedUploadedFiles.first;
+                                  });
+                                  showUploadMessage(context, 'Success!');
+                                } else {
+                                  safeSetState(() {});
+                                  showUploadMessage(
+                                      context, 'Failed to upload data');
+                                  return;
+                                }
+                              }
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              height: 200.0,
+                              decoration: BoxDecoration(
+                                color: Color(0xFF1A1A1A),
+                                image: DecorationImage(
+                                  fit: BoxFit.cover,
+                                  image: Image.network(
+                                    valueOrDefault(
+                                        currentUserDocument?.photo1, ''),
+                                  ).image,
+                                ),
+                                borderRadius: BorderRadius.circular(12.0),
+                                border: Border.all(
+                                  color: Color(0xFF333333),
+                                  width: 1.0,
+                                ),
+                              ),
+                              child: Stack(
+                                children: [
+                                  Padding(
+                                    padding: EdgeInsets.all(16.0),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.max,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        Icon(
+                                          Icons.camera_alt,
+                                          color: Color(0xFF666666),
+                                          size: 32.0,
+                                        ),
+                                        Text(
+                                          'Add photo',
+                                          textAlign: TextAlign.center,
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                color: Colors.white,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                        ),
+                                      ].divide(SizedBox(height: 8.0)),
+                                    ),
+                                  ),
+                                  if ((_model.uploadedLocalFile_builderPostPhotoLocal
+                                              .bytes?.isNotEmpty ??
+                                          false))
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(8.0),
+                                      child: Image.memory(
+                                        _model.uploadedLocalFile_builderPostPhotoLocal
+                                                .bytes ??
+                                            Uint8List.fromList([]),
+                                        width: 366.4,
+                                        height: 200.0,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
-                          ].divide(SizedBox(height: 16.0)),
+                          ),
                         ),
                       ].divide(SizedBox(height: 34.0)),
                     ),
@@ -651,6 +709,53 @@ class _BuilderHelpCreatePostPageWidgetState
                         EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
                     child: FFButtonWidget(
                       onPressed: () async {
+                        {
+                          safeSetState(() => _model
+                              .isDataUploading_builderPostPhotoFirebase = true);
+                          var selectedUploadedFiles = <FFUploadedFile>[];
+                          var selectedMedia = <SelectedFile>[];
+                          var downloadUrls = <String>[];
+                          try {
+                            selectedUploadedFiles = _model
+                                    .uploadedLocalFile_builderPostPhotoLocal
+                                    .bytes!
+                                    .isNotEmpty
+                                ? [
+                                    _model
+                                        .uploadedLocalFile_builderPostPhotoLocal
+                                  ]
+                                : <FFUploadedFile>[];
+                            selectedMedia = selectedFilesFromUploadedFiles(
+                              selectedUploadedFiles,
+                            );
+                            downloadUrls = (await Future.wait(
+                              selectedMedia.map(
+                                (m) async =>
+                                    await uploadData(m.storagePath, m.bytes),
+                              ),
+                            ))
+                                .where((u) => u != null)
+                                .map((u) => u!)
+                                .toList();
+                          } finally {
+                            _model.isDataUploading_builderPostPhotoFirebase =
+                                false;
+                          }
+                          if (selectedUploadedFiles.length ==
+                                  selectedMedia.length &&
+                              downloadUrls.length == selectedMedia.length) {
+                            safeSetState(() {
+                              _model.uploadedLocalFile_builderPostPhotoFirebase =
+                                  selectedUploadedFiles.first;
+                              _model.uploadedFileUrl_builderPostPhotoFirebase =
+                                  downloadUrls.first;
+                            });
+                          } else {
+                            safeSetState(() {});
+                            return;
+                          }
+                        }
+
                         await BuilderPostsRecord.collection.doc().set({
                           ...createBuilderPostsRecordData(
                             userId: currentUserReference?.id,
@@ -660,8 +765,21 @@ class _BuilderHelpCreatePostPageWidgetState
                             title: _model.titleTextFieldTextController.text,
                             description:
                                 _model.descriptionTextFieldTextController.text,
-                            locationLabel: _model.locationLabelValue.name,
-                            geoPoint: _model.locationLabelValue.latLng,
+                            builderPostPhoto:
+                                _model.uploadedFileUrl_builderPostPhotoFirebase,
+                            locationLabel: () {
+                              if (valueOrDefault(
+                                      currentUserDocument?.travelMode, '') ==
+                                  'Moving') {
+                                return 'Going to ${valueOrDefault(currentUserDocument?.destinationCity, '')}, ${valueOrDefault(currentUserDocument?.destinationState, '')}';
+                              } else if (valueOrDefault(
+                                      currentUserDocument?.travelMode, '') ==
+                                  'Staying') {
+                                return 'Staying at ${valueOrDefault(currentUserDocument?.currentCity, '')}, ${valueOrDefault(currentUserDocument?.currentState, '')}';
+                              } else {
+                                return 'Currently not travelling';
+                              }
+                            }(),
                           ),
                           ...mapToFirestore(
                             {

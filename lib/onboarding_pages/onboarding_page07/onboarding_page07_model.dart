@@ -7,11 +7,12 @@ import 'package:flutter/material.dart';
 class OnboardingPage07Model extends FlutterFlowModel<OnboardingPage07Widget> {
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for IntentChips widget.
-  FormFieldController<List<String>>? intentChipsValueController;
-  List<String>? get intentChipsValues => intentChipsValueController?.value;
-  set intentChipsValues(List<String>? val) =>
-      intentChipsValueController?.value = val;
+  // State field(s) for VanTypeChips widget.
+  FormFieldController<List<String>>? vanTypeChipsValueController;
+  String? get vanTypeChipsValue =>
+      vanTypeChipsValueController?.value?.firstOrNull;
+  set vanTypeChipsValue(String? val) =>
+      vanTypeChipsValueController?.value = val != null ? [val] : [];
 
   @override
   void initState(BuildContext context) {}

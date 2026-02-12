@@ -51,9 +51,9 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Colors.black,
+        backgroundColor: Color(0xFF020202),
         appBar: AppBar(
-          backgroundColor: Colors.black,
+          backgroundColor: Color(0xFF020202),
           automaticallyImplyLeading: false,
           leading: FlutterFlowIconButton(
             borderColor: Colors.transparent,
@@ -148,9 +148,26 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                 child: Column(
                   mainAxisSize: MainAxisSize.max,
                   children: [
+                    Column(
+                      mainAxisSize: MainAxisSize.max,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AuthUserStreamWidget(
+                          builder: (context) => ClipRRect(
+                            borderRadius: BorderRadius.circular(8.0),
+                            child: Image.network(
+                              valueOrDefault(currentUserDocument?.photo1, ''),
+                              width: 200.0,
+                              height: 200.0,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                     Padding(
                       padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 12.0),
+                          EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 12.0),
                       child: SingleChildScrollView(
                         primary: false,
                         child: Column(
@@ -161,43 +178,90 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                               mainAxisSize: MainAxisSize.max,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                AuthUserStreamWidget(
-                                  builder: (context) => Text(
-                                    '${valueOrDefault(currentUserDocument?.firstName, '')} ${valueOrDefault(currentUserDocument?.lastName, '')}, ${valueOrDefault(currentUserDocument?.age, 0).toString()}',
-                                    style: FlutterFlowTheme.of(context)
-                                        .headlineSmall
-                                        .override(
-                                          font: GoogleFonts.interTight(
-                                            fontWeight: FontWeight.w600,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .headlineSmall
-                                                    .fontStyle,
-                                          ),
-                                          color: Colors.white,
-                                          letterSpacing: 0.0,
-                                          fontWeight: FontWeight.w600,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .headlineSmall
-                                                  .fontStyle,
-                                        ),
-                                  ),
+                                Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  children: [
+                                    AuthUserStreamWidget(
+                                      builder: (context) => Text(
+                                        '${valueOrDefault(currentUserDocument?.firstName, '')} ${valueOrDefault(currentUserDocument?.lastName, '')}, ${valueOrDefault(currentUserDocument?.age, 0).toString()}',
+                                        style: FlutterFlowTheme.of(context)
+                                            .headlineSmall
+                                            .override(
+                                              font: GoogleFonts.interTight(
+                                                fontWeight: FontWeight.w600,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .headlineSmall
+                                                        .fontStyle,
+                                              ),
+                                              color: Colors.white,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w600,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .headlineSmall
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                                 Row(
                                   mainAxisSize: MainAxisSize.max,
                                   children: [
                                     Icon(
-                                      Icons.location_on,
-                                      color: Colors.green,
+                                      Icons.directions_car_sharp,
+                                      color: Colors.white,
                                       size: 16.0,
                                     ),
-                                    Text(
-                                      'Los Angeles, CA',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            font: GoogleFonts.inter(
+                                    AuthUserStreamWidget(
+                                      builder: (context) => Text(
+                                        '${valueOrDefault(currentUserDocument?.travelMode, '')}, ${() {
+                                          if (valueOrDefault(
+                                                  currentUserDocument
+                                                      ?.travelMode,
+                                                  '') ==
+                                              'Van') {
+                                            return valueOrDefault(
+                                                currentUserDocument?.vanType,
+                                                '');
+                                          } else if (valueOrDefault(
+                                                  currentUserDocument
+                                                      ?.travelMode,
+                                                  '') ==
+                                              'Converted Bus') {
+                                            return valueOrDefault(
+                                                currentUserDocument
+                                                    ?.convertedBusType,
+                                                '');
+                                          } else if (valueOrDefault(
+                                                  currentUserDocument
+                                                      ?.travelMode,
+                                                  '') ==
+                                              'Car + Tent') {
+                                            return valueOrDefault(
+                                                currentUserDocument
+                                                    ?.carTentType,
+                                                '');
+                                          } else {
+                                            return '';
+                                          }
+                                        }()}',
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Colors.white,
+                                              letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
                                                       .bodyMedium
@@ -207,17 +271,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                       .bodyMedium
                                                       .fontStyle,
                                             ),
-                                            color: Colors.white,
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
+                                      ),
                                     ),
                                   ].divide(SizedBox(width: 8.0)),
                                 ),
@@ -226,35 +280,55 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                   children: [
                                     Icon(
                                       Icons.navigation,
-                                      color: Colors.blue,
+                                      color: Colors.white,
                                       size: 16.0,
                                     ),
-                                    Text(
-                                      'Heading towards New Mexico',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            font: GoogleFonts.inter(
+                                    AuthUserStreamWidget(
+                                      builder: (context) => Text(
+                                        () {
+                                          if (valueOrDefault(
+                                                  currentUserDocument
+                                                      ?.travelMode,
+                                                  '') ==
+                                              'Moving') {
+                                            return 'Going to ${valueOrDefault(currentUserDocument?.destinationCity, '')}, ${valueOrDefault(currentUserDocument?.destinationState, '')}';
+                                          } else if (valueOrDefault(
+                                                  currentUserDocument
+                                                      ?.travelMode,
+                                                  '') ==
+                                              'Staying') {
+                                            return 'Staying at ${valueOrDefault(currentUserDocument?.currentCity, '')}, ${valueOrDefault(currentUserDocument?.currentState, '')}';
+                                          } else {
+                                            return 'Currently not travelling';
+                                          }
+                                        }(),
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodySmall
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodySmall
+                                                        .fontStyle,
+                                              ),
+                                              color: Colors.white,
+                                              fontSize: 14.0,
+                                              letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
-                                                      .bodyMedium
+                                                      .bodySmall
                                                       .fontWeight,
                                               fontStyle:
                                                   FlutterFlowTheme.of(context)
-                                                      .bodyMedium
+                                                      .bodySmall
                                                       .fontStyle,
                                             ),
-                                            color: Colors.white,
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
                                   ].divide(SizedBox(width: 8.0)),
                                 ),
@@ -361,15 +435,15 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                   child: AuthUserStreamWidget(
                                     builder: (context) =>
                                         FlutterFlowChoiceChips(
-                                      options: (currentUserDocument?.intent
-                                                  .toList() ??
-                                              [])
-                                          .map((label) => ChipData(label))
-                                          .toList(),
-                                      onChanged: true
-                                          ? null
-                                          : (val) => safeSetState(() =>
-                                              _model.choiceChipsValues1 = val),
+                                      options: [
+                                        ChipData('Travel Companion'),
+                                        ChipData('Meet new Friends'),
+                                        ChipData('Dating/ Relationship'),
+                                        ChipData('Activity buddies'),
+                                        ChipData('Van-building help')
+                                      ],
+                                      onChanged: (val) => safeSetState(() =>
+                                          _model.choiceChipsValues1 = val),
                                       selectedChipStyle: ChipStyle(
                                         backgroundColor:
                                             FlutterFlowTheme.of(context)
@@ -403,13 +477,15 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                         iconColor:
                                             FlutterFlowTheme.of(context).info,
                                         iconSize: 16.0,
-                                        labelPadding: EdgeInsets.all(6.0),
+                                        labelPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                12.0, 4.0, 12.0, 4.0),
                                         elevation: 0.0,
                                         borderRadius:
-                                            BorderRadius.circular(8.0),
+                                            BorderRadius.circular(24.0),
                                       ),
                                       unselectedChipStyle: ChipStyle(
-                                        backgroundColor: Color(0x00000000),
+                                        backgroundColor: Color(0xFF090909),
                                         textStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -423,7 +499,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color: Colors.white,
+                                              color: Color(0xFF6B6B6B),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -437,13 +513,12 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                         iconColor: FlutterFlowTheme.of(context)
                                             .secondaryText,
                                         iconSize: 16.0,
-                                        labelPadding: EdgeInsets.all(6.0),
+                                        labelPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                12.0, 4.0, 12.0, 4.0),
                                         elevation: 0.0,
-                                        borderColor:
-                                            FlutterFlowTheme.of(context)
-                                                .secondaryText,
                                         borderRadius:
-                                            BorderRadius.circular(8.0),
+                                            BorderRadius.circular(24.0),
                                       ),
                                       chipSpacing: 8.0,
                                       rowSpacing: 8.0,
@@ -454,7 +529,11 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                       controller:
                                           _model.choiceChipsValueController1 ??=
                                               FormFieldController<List<String>>(
-                                        [],
+                                        (currentUserDocument?.intent
+                                                    .toList() ??
+                                                [])
+                                            .sortedList(
+                                                keyOf: (e) => e, desc: false),
                                       ),
                                       wrapped: true,
                                     ),
@@ -503,11 +582,9 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                         ChipData('Car + Tent'),
                                         ChipData('Other')
                                       ],
-                                      onChanged: true
-                                          ? null
-                                          : (val) => safeSetState(() =>
-                                              _model.choiceChipsValue2 =
-                                                  val?.firstOrNull),
+                                      onChanged: (val) => safeSetState(() =>
+                                          _model.choiceChipsValue2 =
+                                              val?.firstOrNull),
                                       selectedChipStyle: ChipStyle(
                                         backgroundColor:
                                             FlutterFlowTheme.of(context)
@@ -541,13 +618,15 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                         iconColor:
                                             FlutterFlowTheme.of(context).info,
                                         iconSize: 16.0,
-                                        labelPadding: EdgeInsets.all(6.0),
+                                        labelPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                12.0, 4.0, 12.0, 4.0),
                                         elevation: 0.0,
                                         borderRadius:
-                                            BorderRadius.circular(8.0),
+                                            BorderRadius.circular(24.0),
                                       ),
                                       unselectedChipStyle: ChipStyle(
-                                        backgroundColor: Color(0x00000000),
+                                        backgroundColor: Color(0xFF090909),
                                         textStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -561,7 +640,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color: Colors.white,
+                                              color: Color(0xFF6B6B6B),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -575,13 +654,12 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                         iconColor: FlutterFlowTheme.of(context)
                                             .secondaryText,
                                         iconSize: 16.0,
-                                        labelPadding: EdgeInsets.all(6.0),
+                                        labelPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                12.0, 4.0, 12.0, 4.0),
                                         elevation: 0.0,
-                                        borderColor:
-                                            FlutterFlowTheme.of(context)
-                                                .secondaryText,
                                         borderRadius:
-                                            BorderRadius.circular(8.0),
+                                            BorderRadius.circular(24.0),
                                       ),
                                       chipSpacing: 8.0,
                                       rowSpacing: 8.0,
@@ -638,15 +716,17 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                   child: AuthUserStreamWidget(
                                     builder: (context) =>
                                         FlutterFlowChoiceChips(
-                                      options: (currentUserDocument?.activities
-                                                  .toList() ??
-                                              [])
-                                          .map((label) => ChipData(label))
-                                          .toList(),
-                                      onChanged: true
-                                          ? null
-                                          : (val) => safeSetState(() =>
-                                              _model.choiceChipsValues3 = val),
+                                      options: [
+                                        ChipData('Hiking'),
+                                        ChipData('Road Trips'),
+                                        ChipData('Coffee'),
+                                        ChipData('Surfing'),
+                                        ChipData('Rock Climbing'),
+                                        ChipData('DIY Repairs'),
+                                        ChipData('Nomad Meetups')
+                                      ],
+                                      onChanged: (val) => safeSetState(() =>
+                                          _model.choiceChipsValues3 = val),
                                       selectedChipStyle: ChipStyle(
                                         backgroundColor:
                                             FlutterFlowTheme.of(context)
@@ -680,13 +760,15 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                         iconColor:
                                             FlutterFlowTheme.of(context).info,
                                         iconSize: 16.0,
-                                        labelPadding: EdgeInsets.all(6.0),
+                                        labelPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                12.0, 4.0, 12.0, 4.0),
                                         elevation: 0.0,
                                         borderRadius:
-                                            BorderRadius.circular(8.0),
+                                            BorderRadius.circular(24.0),
                                       ),
                                       unselectedChipStyle: ChipStyle(
-                                        backgroundColor: Color(0x00000000),
+                                        backgroundColor: Color(0xFF090909),
                                         textStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -700,7 +782,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color: Colors.white,
+                                              color: Color(0xFF6B6B6B),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -714,13 +796,12 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                         iconColor: FlutterFlowTheme.of(context)
                                             .secondaryText,
                                         iconSize: 16.0,
-                                        labelPadding: EdgeInsets.all(6.0),
+                                        labelPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                12.0, 4.0, 12.0, 4.0),
                                         elevation: 0.0,
-                                        borderColor:
-                                            FlutterFlowTheme.of(context)
-                                                .secondaryText,
                                         borderRadius:
-                                            BorderRadius.circular(8.0),
+                                            BorderRadius.circular(24.0),
                                       ),
                                       chipSpacing: 8.0,
                                       rowSpacing: 8.0,
@@ -732,8 +813,10 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                           _model.choiceChipsValueController3 ??=
                                               FormFieldController<List<String>>(
                                         (currentUserDocument?.activities
-                                                .toList() ??
-                                            []),
+                                                    .toList() ??
+                                                [])
+                                            .sortedList(
+                                                keyOf: (e) => e, desc: false),
                                       ),
                                       wrapped: true,
                                     ),
@@ -776,17 +859,15 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                     builder: (context) =>
                                         FlutterFlowChoiceChips(
                                       options: [
-                                        ChipData('Dog on bard'),
+                                        ChipData('Dog on board'),
                                         ChipData('Cat companion'),
                                         ChipData('No pets'),
                                         ChipData('Pet-friendly traveler'),
                                         ChipData('Willing to')
                                       ],
-                                      onChanged: true
-                                          ? null
-                                          : (val) => safeSetState(() =>
-                                              _model.choiceChipsValue4 =
-                                                  val?.firstOrNull),
+                                      onChanged: (val) => safeSetState(() =>
+                                          _model.choiceChipsValue4 =
+                                              val?.firstOrNull),
                                       selectedChipStyle: ChipStyle(
                                         backgroundColor:
                                             FlutterFlowTheme.of(context)
@@ -820,13 +901,15 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                         iconColor:
                                             FlutterFlowTheme.of(context).info,
                                         iconSize: 16.0,
-                                        labelPadding: EdgeInsets.all(6.0),
+                                        labelPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                12.0, 4.0, 12.0, 4.0),
                                         elevation: 0.0,
                                         borderRadius:
-                                            BorderRadius.circular(8.0),
+                                            BorderRadius.circular(24.0),
                                       ),
                                       unselectedChipStyle: ChipStyle(
-                                        backgroundColor: Color(0x00000000),
+                                        backgroundColor: Color(0xFF090909),
                                         textStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -840,7 +923,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color: Colors.white,
+                                              color: Color(0xFF6B6B6B),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -854,13 +937,12 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                         iconColor: FlutterFlowTheme.of(context)
                                             .secondaryText,
                                         iconSize: 16.0,
-                                        labelPadding: EdgeInsets.all(6.0),
+                                        labelPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                12.0, 4.0, 12.0, 4.0),
                                         elevation: 0.0,
-                                        borderColor:
-                                            FlutterFlowTheme.of(context)
-                                                .secondaryText,
                                         borderRadius:
-                                            BorderRadius.circular(8.0),
+                                            BorderRadius.circular(24.0),
                                       ),
                                       chipSpacing: 8.0,
                                       rowSpacing: 8.0,

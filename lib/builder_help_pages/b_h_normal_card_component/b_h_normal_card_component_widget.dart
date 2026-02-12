@@ -14,9 +14,11 @@ class BHNormalCardComponentWidget extends StatefulWidget {
   const BHNormalCardComponentWidget({
     super.key,
     this.postRef,
+    required this.postDoc,
   });
 
   final DocumentReference? postRef;
+  final BuilderPostsRecord? postDoc;
 
   @override
   State<BHNormalCardComponentWidget> createState() =>
@@ -73,12 +75,7 @@ class _BHNormalCardComponentWidgetState
         return Container(
           decoration: BoxDecoration(
             color: Color(0xFF0F0F0F),
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(5.0),
-              bottomRight: Radius.circular(0.5),
-              topLeft: Radius.circular(0.5),
-              topRight: Radius.circular(0.5),
-            ),
+            borderRadius: BorderRadius.circular(8.0),
             border: Border.all(
               color: Color(0xFF0D0D0D),
             ),
@@ -162,6 +159,7 @@ class _BHNormalCardComponentWidgetState
                                         .bodyMedium
                                         .fontStyle,
                                   ),
+                          overflow: TextOverflow.clip,
                         ),
                       ].divide(SizedBox(width: 4.0)),
                     ),
@@ -170,7 +168,7 @@ class _BHNormalCardComponentWidgetState
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.0),
                   child: Image.network(
-                    'https://picsum.photos/seed/516/600',
+                    containerBuilderPostsRecord.builderPostPhoto,
                     width: 200.0,
                     height: 200.0,
                     fit: BoxFit.cover,
@@ -326,18 +324,21 @@ class _BHNormalCardComponentWidgetState
                       mainAxisSize: MainAxisSize.max,
                       children: [
                         FFButtonWidget(
-                          onPressed: () {
-                            print('Button pressed ...');
+                          onPressed: () async {
+                            _model.ownerRef = widget.postDoc?.ownerRef;
+                            _model.chatKey = '';
+                            safeSetState(() {});
                           },
                           text: 'Send Message',
                           icon: Icon(
-                            Icons.near_me,
+                            Icons.chat_bubble,
                             size: 15.0,
                           ),
                           options: FFButtonOptions(
                             height: 40.0,
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 16.0, 0.0, 16.0, 0.0),
+                            iconAlignment: IconAlignment.start,
                             iconPadding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: FlutterFlowTheme.of(context).primary,
@@ -345,24 +346,21 @@ class _BHNormalCardComponentWidgetState
                                 .titleSmall
                                 .override(
                                   font: GoogleFonts.interTight(
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
+                                    fontWeight: FontWeight.w500,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .titleSmall
                                         .fontStyle,
                                   ),
                                   color: Colors.white,
+                                  fontSize: 14.0,
                                   letterSpacing: 0.0,
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .fontWeight,
+                                  fontWeight: FontWeight.w500,
                                   fontStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .fontStyle,
                                 ),
                             elevation: 0.0,
-                            borderRadius: BorderRadius.circular(8.0),
+                            borderRadius: BorderRadius.circular(24.0),
                           ),
                         ),
                       ],

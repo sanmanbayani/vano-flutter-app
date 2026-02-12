@@ -13,16 +13,10 @@ class OnboardingPage06Model extends FlutterFlowModel<OnboardingPage06Widget> {
       livingModeChipsValueController?.value?.firstOrNull;
   set livingModeChipsValue(String? val) =>
       livingModeChipsValueController?.value = val != null ? [val] : [];
-  // State field(s) for YearsOnRoadRadioBtn widget.
-  FormFieldController<String>? yearsOnRoadRadioBtnValueController;
 
   @override
   void initState(BuildContext context) {}
 
   @override
   void dispose() {}
-
-  /// Additional helper methods.
-  String? get yearsOnRoadRadioBtnValue =>
-      yearsOnRoadRadioBtnValueController?.value;
 }

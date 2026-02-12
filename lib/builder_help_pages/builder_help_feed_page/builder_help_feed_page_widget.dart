@@ -56,9 +56,9 @@ class _BuilderHelpFeedPageWidgetState extends State<BuilderHelpFeedPageWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Colors.black,
+        backgroundColor: FlutterFlowTheme.of(context).backgroundFill,
         appBar: AppBar(
-          backgroundColor: Colors.black,
+          backgroundColor: FlutterFlowTheme.of(context).backgroundFill,
           automaticallyImplyLeading: false,
           title: Text(
             'Builder Help',
@@ -257,8 +257,15 @@ class _BuilderHelpFeedPageWidgetState extends State<BuilderHelpFeedPageWidget> {
                             ChipData('Ventilation'),
                             ChipData('Storage')
                           ],
-                          onChanged: (val) => safeSetState(
-                              () => _model.choiceChipsValue = val?.firstOrNull),
+                          onChanged: (val) async {
+                            safeSetState(
+                                () => _model.builderChoiceChipsValues = val);
+                            _model.selectedTags = _model
+                                .builderChoiceChipsValues!
+                                .toList()
+                                .cast<String>();
+                            safeSetState(() {});
+                          },
                           selectedChipStyle: ChipStyle(
                             backgroundColor:
                                 FlutterFlowTheme.of(context).primary,
@@ -284,12 +291,14 @@ class _BuilderHelpFeedPageWidgetState extends State<BuilderHelpFeedPageWidget> {
                                 ),
                             iconColor: FlutterFlowTheme.of(context).info,
                             iconSize: 16.0,
+                            labelPadding: EdgeInsetsDirectional.fromSTEB(
+                                10.0, 2.0, 10.0, 2.0),
                             elevation: 0.0,
-                            borderRadius: BorderRadius.circular(8.0),
+                            borderRadius: BorderRadius.circular(24.0),
                           ),
                           unselectedChipStyle: ChipStyle(
-                            backgroundColor: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            backgroundColor:
+                                FlutterFlowTheme.of(context).pillsDeselected,
                             textStyle: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -301,8 +310,7 @@ class _BuilderHelpFeedPageWidgetState extends State<BuilderHelpFeedPageWidget> {
                                         .bodyMedium
                                         .fontStyle,
                                   ),
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryText,
+                                  color: Color(0xFFB2B2B2),
                                   letterSpacing: 0.0,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .bodyMedium
@@ -311,19 +319,22 @@ class _BuilderHelpFeedPageWidgetState extends State<BuilderHelpFeedPageWidget> {
                                       .bodyMedium
                                       .fontStyle,
                                 ),
-                            iconColor:
-                                FlutterFlowTheme.of(context).secondaryText,
+                            iconColor: Colors.white,
                             iconSize: 16.0,
+                            labelPadding: EdgeInsetsDirectional.fromSTEB(
+                                10.0, 2.0, 10.0, 2.0),
                             elevation: 0.0,
-                            borderRadius: BorderRadius.circular(8.0),
+                            borderRadius: BorderRadius.circular(24.0),
                           ),
-                          chipSpacing: 8.0,
+                          chipSpacing: 4.0,
                           rowSpacing: 8.0,
-                          multiselect: false,
+                          multiselect: true,
+                          initialized: _model.builderChoiceChipsValues != null,
                           alignment: WrapAlignment.start,
-                          controller: _model.choiceChipsValueController ??=
-                              FormFieldController<List<String>>(
-                            [],
+                          controller:
+                              _model.builderChoiceChipsValueController ??=
+                                  FormFieldController<List<String>>(
+                            _model.selectedTags,
                           ),
                           wrapped: true,
                         ),
@@ -331,8 +342,13 @@ class _BuilderHelpFeedPageWidgetState extends State<BuilderHelpFeedPageWidget> {
                       StreamBuilder<List<BuilderPostsRecord>>(
                         stream: queryBuilderPostsRecord(
                           queryBuilder: (builderPostsRecord) =>
-                              builderPostsRecord.orderBy('created_time',
-                                  descending: true),
+                              builderPostsRecord
+                                  .whereArrayContainsAny(
+                                      'tags',
+                                      _model.selectedTags.isNotEmpty
+                                          ? _model.selectedTags
+                                          : _model.emptyBuilderTags)
+                                  .orderBy('created_time', descending: true),
                         ),
                         builder: (context, snapshot) {
                           // Customize what your widget looks like when it's loading.
@@ -357,7 +373,7 @@ class _BuilderHelpFeedPageWidgetState extends State<BuilderHelpFeedPageWidget> {
                             shrinkWrap: true,
                             scrollDirection: Axis.vertical,
                             itemCount: listViewBuilderPostsRecordList.length,
-                            separatorBuilder: (_, __) => SizedBox(height: 16.0),
+                            separatorBuilder: (_, __) => SizedBox(height: 20.0),
                             itemBuilder: (context, listViewIndex) {
                               final listViewBuilderPostsRecord =
                                   listViewBuilderPostsRecordList[listViewIndex];
@@ -365,6 +381,7 @@ class _BuilderHelpFeedPageWidgetState extends State<BuilderHelpFeedPageWidget> {
                                 key: Key(
                                     'Keyg13_${listViewIndex}_of_${listViewBuilderPostsRecordList.length}'),
                                 postRef: listViewBuilderPostsRecord.reference,
+                                postDoc: listViewBuilderPostsRecord,
                               );
                             },
                           );

@@ -115,18 +115,14 @@ class _OnboardingPage03WidgetState extends State<OnboardingPage03Widget> {
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
+                                      fontWeight: FontWeight.w500,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFFCCCCCC),
+                                    color: Color(0xFF656565),
                                     letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
+                                    fontWeight: FontWeight.w500,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
@@ -168,48 +164,49 @@ class _OnboardingPage03WidgetState extends State<OnboardingPage03Widget> {
                                 ),
                         iconColor: FlutterFlowTheme.of(context).info,
                         iconSize: 16.0,
+                        labelPadding: EdgeInsetsDirectional.fromSTEB(
+                            12.0, 4.0, 12.0, 4.0),
                         elevation: 0.0,
-                        borderRadius: BorderRadius.circular(8.0),
+                        borderRadius: BorderRadius.circular(24.0),
                       ),
                       unselectedChipStyle: ChipStyle(
-                        backgroundColor:
-                            FlutterFlowTheme.of(context).secondaryBackground,
-                        textStyle: FlutterFlowTheme.of(context)
-                            .bodyMedium
-                            .override(
-                              font: GoogleFonts.inter(
-                                fontWeight: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .fontWeight,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .fontStyle,
-                              ),
-                              color: FlutterFlowTheme.of(context).secondaryText,
-                              letterSpacing: 0.0,
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .fontStyle,
-                            ),
-                        iconColor: FlutterFlowTheme.of(context).secondaryText,
+                        backgroundColor: Color(0xFF131313),
+                        textStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.override(
+                                  font: GoogleFonts.inter(
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontStyle,
+                                  ),
+                                  color: Color(0xFFDDDDDD),
+                                  letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .fontStyle,
+                                ),
+                        iconColor: Colors.white,
                         iconSize: 16.0,
+                        labelPadding: EdgeInsetsDirectional.fromSTEB(
+                            12.0, 4.0, 12.0, 4.0),
                         elevation: 0.0,
-                        borderRadius: BorderRadius.circular(8.0),
+                        borderRadius: BorderRadius.circular(24.0),
                       ),
-                      chipSpacing: 8.0,
+                      chipSpacing: 10.0,
                       rowSpacing: 8.0,
                       multiselect: false,
-                      initialized: _model.travelModeChoiceChipsValue != null,
                       alignment: WrapAlignment.start,
                       controller:
                           _model.travelModeChoiceChipsValueController ??=
                               FormFieldController<List<String>>(
-                        ['Staying'],
+                        [],
                       ),
-                      wrapped: true,
+                      wrapped: false,
                     ),
                   ].divide(SizedBox(height: 32.0)),
                 ),

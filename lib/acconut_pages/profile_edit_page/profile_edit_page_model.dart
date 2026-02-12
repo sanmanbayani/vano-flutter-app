@@ -7,6 +7,10 @@ import 'package:flutter/material.dart';
 class ProfileEditPageModel extends FlutterFlowModel<ProfileEditPageWidget> {
   ///  State fields for stateful widgets in this page.
 
+  bool isDataUploading_userProfilePhotoLocal = false;
+  FFUploadedFile uploadedLocalFile_userProfilePhotoLocal =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+
   // State field(s) for BioTextField widget.
   FocusNode? bioTextFieldFocusNode;
   TextEditingController? bioTextFieldTextController;
@@ -34,6 +38,10 @@ class ProfileEditPageModel extends FlutterFlowModel<ProfileEditPageWidget> {
       petPreferencesChipValueController?.value?.firstOrNull;
   set petPreferencesChipValue(String? val) =>
       petPreferencesChipValueController?.value = val != null ? [val] : [];
+  bool isDataUploading_userProfilePhotoFirebase = false;
+  FFUploadedFile uploadedLocalFile_userProfilePhotoFirebase =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+  String uploadedFileUrl_userProfilePhotoFirebase = '';
 
   @override
   void initState(BuildContext context) {}

@@ -22,10 +22,6 @@ class MessagesListPageModel extends FlutterFlowModel<MessagesListPageWidget> {
   List<ChatsRecord>? chatQueryResult1;
   // Stores action output result for [Backend Call - Create Document] action in Container widget.
   ChatsRecord? newChat1;
-  // Stores action output result for [Firestore Query - Query a collection] action in Container widget.
-  List<ChatsRecord>? chatQueryResult2;
-  // Stores action output result for [Backend Call - Create Document] action in Container widget.
-  ChatsRecord? newChat2;
 
   @override
   void initState(BuildContext context) {}

@@ -128,9 +128,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => OnboardingPage06Widget(),
         ),
         FFRoute(
-          name: OnboardingPage07Widget.routeName,
-          path: OnboardingPage07Widget.routePath,
-          builder: (context, params) => OnboardingPage07Widget(),
+          name: OnboardingPage10Widget.routeName,
+          path: OnboardingPage10Widget.routePath,
+          builder: (context, params) => OnboardingPage10Widget(),
         ),
         FFRoute(
           name: ApplicationReceivedPageWidget.routeName,
@@ -230,6 +230,21 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: OnboardingPage05Widget.routeName,
           path: OnboardingPage05Widget.routePath,
           builder: (context, params) => OnboardingPage05Widget(),
+        ),
+        FFRoute(
+          name: OnboardingPage07Widget.routeName,
+          path: OnboardingPage07Widget.routePath,
+          builder: (context, params) => OnboardingPage07Widget(),
+        ),
+        FFRoute(
+          name: OnboardingPage08Widget.routeName,
+          path: OnboardingPage08Widget.routePath,
+          builder: (context, params) => OnboardingPage08Widget(),
+        ),
+        FFRoute(
+          name: OnboardingPage09Widget.routeName,
+          path: OnboardingPage09Widget.routePath,
+          builder: (context, params) => OnboardingPage09Widget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

@@ -1,10 +1,12 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/upload_data.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -56,7 +58,7 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
-            backgroundColor: Colors.black,
+            backgroundColor: Color(0xFF020202),
             body: Center(
               child: SizedBox(
                 width: 50.0,
@@ -87,7 +89,7 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
           },
           child: Scaffold(
             key: scaffoldKey,
-            backgroundColor: Colors.black,
+            backgroundColor: Color(0xFF020202),
             appBar: AppBar(
               backgroundColor: Colors.black,
               automaticallyImplyLeading: false,
@@ -102,7 +104,7 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                   size: 30.0,
                 ),
                 onPressed: () async {
-                  context.safePop();
+                  context.goNamed(ProfileViewPageWidget.routeName);
                 },
               ),
               title: Padding(
@@ -165,8 +167,67 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                               },
                             ),
                           });
+                          if ((_model.uploadedLocalFile_userProfilePhotoLocal
+                                      .bytes?.isNotEmpty ??
+                                  false)) {
+                            {
+                              safeSetState(() => _model
+                                      .isDataUploading_userProfilePhotoFirebase =
+                                  true);
+                              var selectedUploadedFiles = <FFUploadedFile>[];
+                              var selectedMedia = <SelectedFile>[];
+                              var downloadUrls = <String>[];
+                              try {
+                                selectedUploadedFiles = _model
+                                        .uploadedLocalFile_userProfilePhotoLocal
+                                        .bytes!
+                                        .isNotEmpty
+                                    ? [
+                                        _model
+                                            .uploadedLocalFile_userProfilePhotoLocal
+                                      ]
+                                    : <FFUploadedFile>[];
+                                selectedMedia = selectedFilesFromUploadedFiles(
+                                  selectedUploadedFiles,
+                                );
+                                downloadUrls = (await Future.wait(
+                                  selectedMedia.map(
+                                    (m) async => await uploadData(
+                                        m.storagePath, m.bytes),
+                                  ),
+                                ))
+                                    .where((u) => u != null)
+                                    .map((u) => u!)
+                                    .toList();
+                              } finally {
+                                _model.isDataUploading_userProfilePhotoFirebase =
+                                    false;
+                              }
+                              if (selectedUploadedFiles.length ==
+                                      selectedMedia.length &&
+                                  downloadUrls.length == selectedMedia.length) {
+                                safeSetState(() {
+                                  _model.uploadedLocalFile_userProfilePhotoFirebase =
+                                      selectedUploadedFiles.first;
+                                  _model.uploadedFileUrl_userProfilePhotoFirebase =
+                                      downloadUrls.first;
+                                });
+                              } else {
+                                safeSetState(() {});
+                                return;
+                              }
+                            }
 
-                          context.goNamed(ProfileViewPageWidget.routeName);
+                            await currentUserReference!
+                                .update(createUsersRecordData(
+                              photo1: _model
+                                  .uploadedFileUrl_userProfilePhotoFirebase,
+                            ));
+
+                            context.goNamed(ProfileViewPageWidget.routeName);
+                          } else {
+                            context.goNamed(ProfileViewPageWidget.routeName);
+                          }
                         },
                         child: Icon(
                           Icons.check,
@@ -202,119 +263,332 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                               mainAxisSize: MainAxisSize.max,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                Padding(
-                                  padding: EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 16.0, 0.0, 0.0),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.max,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Paige Green, 29',
-                                        style: FlutterFlowTheme.of(context)
-                                            .headlineSmall
-                                            .override(
-                                              font: GoogleFonts.interTight(
-                                                fontWeight: FontWeight.w600,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .headlineSmall
-                                                        .fontStyle,
-                                              ),
-                                              color: Colors.white,
-                                              letterSpacing: 0.0,
-                                              fontWeight: FontWeight.w600,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .headlineSmall
-                                                      .fontStyle,
+                                AuthUserStreamWidget(
+                                  builder: (context) => InkWell(
+                                    splashColor: Colors.transparent,
+                                    focusColor: Colors.transparent,
+                                    hoverColor: Colors.transparent,
+                                    highlightColor: Colors.transparent,
+                                    onTap: () async {
+                                      final selectedMedia =
+                                          await selectMediaWithSourceBottomSheet(
+                                        context: context,
+                                        allowPhoto: true,
+                                      );
+                                      if (selectedMedia != null &&
+                                          selectedMedia.every((m) =>
+                                              validateFileFormat(
+                                                  m.storagePath, context))) {
+                                        safeSetState(() => _model
+                                                .isDataUploading_userProfilePhotoLocal =
+                                            true);
+                                        var selectedUploadedFiles =
+                                            <FFUploadedFile>[];
+
+                                        try {
+                                          showUploadMessage(
+                                            context,
+                                            'Uploading file...',
+                                            showLoading: true,
+                                          );
+                                          selectedUploadedFiles = selectedMedia
+                                              .map((m) => FFUploadedFile(
+                                                    name: m.storagePath
+                                                        .split('/')
+                                                        .last,
+                                                    bytes: m.bytes,
+                                                    height:
+                                                        m.dimensions?.height,
+                                                    width: m.dimensions?.width,
+                                                    blurHash: m.blurHash,
+                                                    originalFilename:
+                                                        m.originalFilename,
+                                                  ))
+                                              .toList();
+                                        } finally {
+                                          ScaffoldMessenger.of(context)
+                                              .hideCurrentSnackBar();
+                                          _model.isDataUploading_userProfilePhotoLocal =
+                                              false;
+                                        }
+                                        if (selectedUploadedFiles.length ==
+                                            selectedMedia.length) {
+                                          safeSetState(() {
+                                            _model.uploadedLocalFile_userProfilePhotoLocal =
+                                                selectedUploadedFiles.first;
+                                          });
+                                          showUploadMessage(
+                                              context, 'Success!');
+                                        } else {
+                                          safeSetState(() {});
+                                          showUploadMessage(
+                                              context, 'Failed to upload data');
+                                          return;
+                                        }
+                                      }
+                                    },
+                                    child: Container(
+                                      width: double.infinity,
+                                      height: 200.0,
+                                      decoration: BoxDecoration(
+                                        color: Color(0xFF1A1A1A),
+                                        image: DecorationImage(
+                                          fit: BoxFit.cover,
+                                          image: Image.network(
+                                            valueOrDefault(
+                                                currentUserDocument?.photo1,
+                                                ''),
+                                          ).image,
+                                        ),
+                                        borderRadius:
+                                            BorderRadius.circular(12.0),
+                                        border: Border.all(
+                                          color: Color(0xFF333333),
+                                          width: 1.0,
+                                        ),
+                                      ),
+                                      child: Stack(
+                                        children: [
+                                          Padding(
+                                            padding: EdgeInsets.all(16.0),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.max,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.stretch,
+                                              children: [
+                                                Icon(
+                                                  Icons.camera_alt,
+                                                  color: Color(0xFF666666),
+                                                  size: 32.0,
+                                                ),
+                                                Text(
+                                                  'Add photo',
+                                                  textAlign: TextAlign.center,
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
+                                                      .bodyMedium
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                        color: Colors.white,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontStyle,
+                                                      ),
+                                                ),
+                                              ].divide(SizedBox(height: 8.0)),
                                             ),
+                                          ),
+                                          if ((_model.uploadedLocalFile_userProfilePhotoLocal
+                                                      .bytes?.isNotEmpty ??
+                                                  false))
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                              child: Image.memory(
+                                                _model.uploadedLocalFile_userProfilePhotoLocal
+                                                        .bytes ??
+                                                    Uint8List.fromList([]),
+                                                width: 366.4,
+                                                height: 200.0,
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                        ],
                                       ),
-                                      Row(
-                                        mainAxisSize: MainAxisSize.max,
-                                        children: [
-                                          Icon(
-                                            Icons.location_on,
-                                            color: Colors.green,
-                                            size: 16.0,
-                                          ),
-                                          Text(
-                                            'Los Angeles, CA',
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.inter(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: Colors.white,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        ].divide(SizedBox(width: 8.0)),
-                                      ),
-                                      Row(
-                                        mainAxisSize: MainAxisSize.max,
-                                        children: [
-                                          Icon(
-                                            Icons.navigation_sharp,
-                                            color: Colors.blue,
-                                            size: 16.0,
-                                          ),
-                                          Text(
-                                            'Heading towards New Mexico',
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.inter(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: Colors.white,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        ].divide(SizedBox(width: 8.0)),
-                                      ),
-                                    ].divide(SizedBox(height: 8.0)),
+                                    ),
                                   ),
+                                ),
+                                Column(
+                                  mainAxisSize: MainAxisSize.max,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      children: [
+                                        AuthUserStreamWidget(
+                                          builder: (context) => Text(
+                                            '${valueOrDefault(currentUserDocument?.firstName, '')} ${valueOrDefault(currentUserDocument?.lastName, '')}, ${valueOrDefault(currentUserDocument?.age, 0).toString()}',
+                                            style: FlutterFlowTheme.of(context)
+                                                .headlineSmall
+                                                .override(
+                                                  font: GoogleFonts.interTight(
+                                                    fontWeight: FontWeight.w600,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .headlineSmall
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Colors.white,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .headlineSmall
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      children: [
+                                        Icon(
+                                          Icons.directions_car_sharp,
+                                          color: Colors.white,
+                                          size: 16.0,
+                                        ),
+                                        AuthUserStreamWidget(
+                                          builder: (context) => Text(
+                                            '${valueOrDefault(currentUserDocument?.travelMode, '')}, ${() {
+                                              if (valueOrDefault(
+                                                      currentUserDocument
+                                                          ?.travelMode,
+                                                      '') ==
+                                                  'Van') {
+                                                return valueOrDefault(
+                                                    currentUserDocument
+                                                        ?.vanType,
+                                                    '');
+                                              } else if (valueOrDefault(
+                                                      currentUserDocument
+                                                          ?.travelMode,
+                                                      '') ==
+                                                  'Converted Bus') {
+                                                return valueOrDefault(
+                                                    currentUserDocument
+                                                        ?.convertedBusType,
+                                                    '');
+                                              } else if (valueOrDefault(
+                                                      currentUserDocument
+                                                          ?.travelMode,
+                                                      '') ==
+                                                  'Car + Tent') {
+                                                return valueOrDefault(
+                                                    currentUserDocument
+                                                        ?.carTentType,
+                                                    '');
+                                              } else {
+                                                return '';
+                                              }
+                                            }()}',
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts.inter(
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Colors.white,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                        ),
+                                      ].divide(SizedBox(width: 8.0)),
+                                    ),
+                                    Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      children: [
+                                        Icon(
+                                          Icons.navigation,
+                                          color: Colors.white,
+                                          size: 16.0,
+                                        ),
+                                        AuthUserStreamWidget(
+                                          builder: (context) => Text(
+                                            () {
+                                              if (valueOrDefault(
+                                                      currentUserDocument
+                                                          ?.travelMode,
+                                                      '') ==
+                                                  'Moving') {
+                                                return 'Going to ${valueOrDefault(currentUserDocument?.destinationCity, '')}, ${valueOrDefault(currentUserDocument?.destinationState, '')}';
+                                              } else if (valueOrDefault(
+                                                      currentUserDocument
+                                                          ?.travelMode,
+                                                      '') ==
+                                                  'Staying') {
+                                                return 'Staying at ${valueOrDefault(currentUserDocument?.currentCity, '')}, ${valueOrDefault(currentUserDocument?.currentState, '')}';
+                                              } else {
+                                                return 'Currently not travelling';
+                                              }
+                                            }(),
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodySmall
+                                                .override(
+                                                  font: GoogleFonts.inter(
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodySmall
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodySmall
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Colors.white,
+                                                  fontSize: 14.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodySmall
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodySmall
+                                                          .fontStyle,
+                                                ),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ].divide(SizedBox(width: 8.0)),
+                                    ),
+                                  ].divide(SizedBox(height: 8.0)),
                                 ),
                                 Column(
                                   mainAxisSize: MainAxisSize.max,
@@ -578,13 +852,17 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                 FlutterFlowTheme.of(context)
                                                     .info,
                                             iconSize: 16.0,
-                                            labelPadding: EdgeInsets.all(6.0),
+                                            labelPadding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    12.0, 4.0, 12.0, 4.0),
                                             elevation: 0.0,
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(24.0),
                                           ),
                                           unselectedChipStyle: ChipStyle(
-                                            backgroundColor: Color(0x00000000),
+                                            backgroundColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .pillsDeselected,
                                             textStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMedium
@@ -620,13 +898,12 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                 FlutterFlowTheme.of(context)
                                                     .secondaryText,
                                             iconSize: 16.0,
-                                            labelPadding: EdgeInsets.all(6.0),
+                                            labelPadding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    12.0, 4.0, 12.0, 4.0),
                                             elevation: 0.0,
-                                            borderColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .secondaryText,
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(24.0),
                                           ),
                                           chipSpacing: 8.0,
                                           rowSpacing: 8.0,
@@ -734,13 +1011,17 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                 FlutterFlowTheme.of(context)
                                                     .info,
                                             iconSize: 16.0,
-                                            labelPadding: EdgeInsets.all(6.0),
+                                            labelPadding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    12.0, 4.0, 12.0, 4.0),
                                             elevation: 0.0,
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(24.0),
                                           ),
                                           unselectedChipStyle: ChipStyle(
-                                            backgroundColor: Color(0x00000000),
+                                            backgroundColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .pillsDeselected,
                                             textStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMedium
@@ -776,13 +1057,12 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                 FlutterFlowTheme.of(context)
                                                     .secondaryText,
                                             iconSize: 16.0,
-                                            labelPadding: EdgeInsets.all(6.0),
+                                            labelPadding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    12.0, 4.0, 12.0, 4.0),
                                             elevation: 0.0,
-                                            borderColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .secondaryText,
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(24.0),
                                           ),
                                           chipSpacing: 8.0,
                                           rowSpacing: 8.0,
@@ -896,13 +1176,17 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                 FlutterFlowTheme.of(context)
                                                     .info,
                                             iconSize: 16.0,
-                                            labelPadding: EdgeInsets.all(6.0),
+                                            labelPadding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    12.0, 4.0, 12.0, 4.0),
                                             elevation: 0.0,
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(24.0),
                                           ),
                                           unselectedChipStyle: ChipStyle(
-                                            backgroundColor: Color(0x00000000),
+                                            backgroundColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .pillsDeselected,
                                             textStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMedium
@@ -938,13 +1222,12 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                 FlutterFlowTheme.of(context)
                                                     .secondaryText,
                                             iconSize: 16.0,
-                                            labelPadding: EdgeInsets.all(6.0),
+                                            labelPadding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    12.0, 4.0, 12.0, 4.0),
                                             elevation: 0.0,
-                                            borderColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .secondaryText,
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(24.0),
                                           ),
                                           chipSpacing: 8.0,
                                           rowSpacing: 8.0,
@@ -1004,7 +1287,7 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                         builder: (context) =>
                                             FlutterFlowChoiceChips(
                                           options: [
-                                            ChipData('Dog on bard'),
+                                            ChipData('Dog on board'),
                                             ChipData('Cat companion'),
                                             ChipData('No pets'),
                                             ChipData('Pet-friendly traveler'),
@@ -1053,13 +1336,17 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                 FlutterFlowTheme.of(context)
                                                     .info,
                                             iconSize: 16.0,
-                                            labelPadding: EdgeInsets.all(6.0),
+                                            labelPadding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    12.0, 4.0, 12.0, 4.0),
                                             elevation: 0.0,
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(24.0),
                                           ),
                                           unselectedChipStyle: ChipStyle(
-                                            backgroundColor: Color(0x00000000),
+                                            backgroundColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .pillsDeselected,
                                             textStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMedium
@@ -1095,13 +1382,12 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                 FlutterFlowTheme.of(context)
                                                     .secondaryText,
                                             iconSize: 16.0,
-                                            labelPadding: EdgeInsets.all(6.0),
+                                            labelPadding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    12.0, 4.0, 12.0, 4.0),
                                             elevation: 0.0,
-                                            borderColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .secondaryText,
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                                BorderRadius.circular(24.0),
                                           ),
                                           chipSpacing: 8.0,
                                           rowSpacing: 8.0,

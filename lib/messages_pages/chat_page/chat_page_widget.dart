@@ -106,7 +106,8 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
             children: [
               Expanded(
                 child: Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
+                  padding:
+                      EdgeInsetsDirectional.fromSTEB(24.0, 24.0, 24.0, 0.0),
                   child: StreamBuilder<List<MessagesRecord>>(
                     stream: queryMessagesRecord(
                       parent: widget.chatRef,
@@ -295,7 +296,7 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
                                                   .labelMedium
                                                   .fontStyle,
                                         ),
-                                    hintText: 'Enter your text here',
+                                    hintText: 'Write your message here',
                                     hintStyle: FlutterFlowTheme.of(context)
                                         .labelMedium
                                         .override(
@@ -325,9 +326,11 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
                                         color: Color(0x00000000),
                                         width: 1.0,
                                       ),
-                                      borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(4.0),
-                                        topRight: Radius.circular(4.0),
+                                      borderRadius: BorderRadius.only(
+                                        bottomLeft: Radius.circular(24.0),
+                                        bottomRight: Radius.circular(0.0),
+                                        topLeft: Radius.circular(24.0),
+                                        topRight: Radius.circular(0.0),
                                       ),
                                     ),
                                     focusedBorder: OutlineInputBorder(
@@ -335,9 +338,11 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
                                         color: Color(0x00000000),
                                         width: 1.0,
                                       ),
-                                      borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(4.0),
-                                        topRight: Radius.circular(4.0),
+                                      borderRadius: BorderRadius.only(
+                                        bottomLeft: Radius.circular(24.0),
+                                        bottomRight: Radius.circular(0.0),
+                                        topLeft: Radius.circular(24.0),
+                                        topRight: Radius.circular(0.0),
                                       ),
                                     ),
                                     errorBorder: OutlineInputBorder(
@@ -346,9 +351,11 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
                                             FlutterFlowTheme.of(context).error,
                                         width: 1.0,
                                       ),
-                                      borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(4.0),
-                                        topRight: Radius.circular(4.0),
+                                      borderRadius: BorderRadius.only(
+                                        bottomLeft: Radius.circular(24.0),
+                                        bottomRight: Radius.circular(0.0),
+                                        topLeft: Radius.circular(24.0),
+                                        topRight: Radius.circular(0.0),
                                       ),
                                     ),
                                     focusedErrorBorder: OutlineInputBorder(
@@ -357,9 +364,11 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
                                             FlutterFlowTheme.of(context).error,
                                         width: 1.0,
                                       ),
-                                      borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(4.0),
-                                        topRight: Radius.circular(4.0),
+                                      borderRadius: BorderRadius.only(
+                                        bottomLeft: Radius.circular(24.0),
+                                        bottomRight: Radius.circular(0.0),
+                                        topLeft: Radius.circular(24.0),
+                                        topRight: Radius.circular(0.0),
                                       ),
                                     ),
                                     filled: true,
@@ -458,7 +467,12 @@ class _ChatPageWidgetState extends State<ChatPageWidget> {
                                             .fontStyle,
                                       ),
                                   elevation: 0.0,
-                                  borderRadius: BorderRadius.circular(0.0),
+                                  borderRadius: BorderRadius.only(
+                                    bottomLeft: Radius.circular(0.0),
+                                    bottomRight: Radius.circular(24.0),
+                                    topLeft: Radius.circular(0.0),
+                                    topRight: Radius.circular(24.0),
+                                  ),
                                 ),
                               ),
                             ].divide(SizedBox(width: 0.0)),

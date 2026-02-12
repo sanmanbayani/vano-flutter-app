@@ -19,10 +19,6 @@ class InterestsPageModel extends FlutterFlowModel<InterestsPageWidget> {
       tabBarController != null ? tabBarController!.previousIndex : 0;
 
   // Stores action output result for [Firestore Query - Query a collection] action in MessageButton widget.
-  List<ChatsRecord>? chatQueryResult1;
-  // Stores action output result for [Backend Call - Create Document] action in MessageButton widget.
-  ChatsRecord? newChat1;
-  // Stores action output result for [Firestore Query - Query a collection] action in MessageButton widget.
   List<ChatsRecord>? chatQueryResult2;
   // Stores action output result for [Backend Call - Create Document] action in MessageButton widget.
   ChatsRecord? newChat2;

@@ -34,9 +34,6 @@ class _SignupPageWidgetState extends State<SignupPageWidget> {
     _model.firstNameFieldTextController ??= TextEditingController();
     _model.firstNameFieldFocusNode ??= FocusNode();
 
-    _model.lastNameFieldTextController ??= TextEditingController();
-    _model.lastNameFieldFocusNode ??= FocusNode();
-
     _model.emailFieldTextController ??= TextEditingController();
     _model.emailFieldFocusNode ??= FocusNode();
 
@@ -219,90 +216,6 @@ class _SignupPageWidgetState extends State<SignupPageWidget> {
                               FlutterFlowTheme.of(context).secondaryBackground,
                           validator: _model
                               .firstNameFieldTextControllerValidator
-                              .asValidator(context),
-                        ),
-                      ),
-                      Container(
-                        width: double.infinity,
-                        child: TextFormField(
-                          controller: _model.lastNameFieldTextController,
-                          focusNode: _model.lastNameFieldFocusNode,
-                          autofocus: false,
-                          obscureText: false,
-                          decoration: InputDecoration(
-                            hintText: 'Last Name',
-                            hintStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  font: GoogleFonts.inter(
-                                    fontWeight: FontWeight.normal,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontStyle,
-                                  ),
-                                  color: Color(0xFF888888),
-                                  fontSize: 14.0,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.normal,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .fontStyle,
-                                ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Color(0xFF888888),
-                                width: 1.0,
-                              ),
-                              borderRadius: BorderRadius.circular(4.0),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
-                                width: 1.0,
-                              ),
-                              borderRadius: BorderRadius.circular(4.0),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: FlutterFlowTheme.of(context).error,
-                                width: 1.0,
-                              ),
-                              borderRadius: BorderRadius.circular(4.0),
-                            ),
-                            focusedErrorBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: FlutterFlowTheme.of(context).error,
-                                width: 1.0,
-                              ),
-                              borderRadius: BorderRadius.circular(4.0),
-                            ),
-                            filled: true,
-                            fillColor: Color(0xFF020202),
-                            contentPadding: EdgeInsetsDirectional.fromSTEB(
-                                16.0, 16.0, 16.0, 16.0),
-                          ),
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FontWeight.normal,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
-                                    fontSize: 14.0,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FontWeight.normal,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontStyle,
-                                  ),
-                          keyboardType: TextInputType.name,
-                          cursorColor:
-                              FlutterFlowTheme.of(context).secondaryBackground,
-                          validator: _model.lastNameFieldTextControllerValidator
                               .asValidator(context),
                         ),
                       ),
@@ -620,12 +533,11 @@ class _SignupPageWidgetState extends State<SignupPageWidget> {
                           .update(createUsersRecordData(
                             email: _model.emailFieldTextController.text,
                             displayName:
-                                '${_model.firstNameFieldTextController.text}\" \"${_model.lastNameFieldTextController.text}',
+                                _model.firstNameFieldTextController.text,
                             createdTime: getCurrentTimestamp,
                             isApplied: false,
                             isApproved: false,
                             firstName: _model.firstNameFieldTextController.text,
-                            lastName: _model.lastNameFieldTextController.text,
                           ));
 
                       context.pushNamedAuth(

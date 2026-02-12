@@ -11,10 +11,6 @@ class SignupPageModel extends FlutterFlowModel<SignupPageWidget> {
   TextEditingController? firstNameFieldTextController;
   String? Function(BuildContext, String?)?
       firstNameFieldTextControllerValidator;
-  // State field(s) for lastNameField widget.
-  FocusNode? lastNameFieldFocusNode;
-  TextEditingController? lastNameFieldTextController;
-  String? Function(BuildContext, String?)? lastNameFieldTextControllerValidator;
   // State field(s) for emailField widget.
   FocusNode? emailFieldFocusNode;
   TextEditingController? emailFieldTextController;
@@ -41,9 +37,6 @@ class SignupPageModel extends FlutterFlowModel<SignupPageWidget> {
   void dispose() {
     firstNameFieldFocusNode?.dispose();
     firstNameFieldTextController?.dispose();
-
-    lastNameFieldFocusNode?.dispose();
-    lastNameFieldTextController?.dispose();
 
     emailFieldFocusNode?.dispose();
     emailFieldTextController?.dispose();

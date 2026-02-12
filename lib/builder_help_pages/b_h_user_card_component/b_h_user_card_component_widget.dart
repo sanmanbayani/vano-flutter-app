@@ -162,6 +162,7 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                                         .bodyMedium
                                         .fontStyle,
                                   ),
+                          overflow: TextOverflow.clip,
                         ),
                       ].divide(SizedBox(width: 4.0)),
                     ),
@@ -226,8 +227,8 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                   options: containerBuilderPostsRecord.tags
                       .map((label) => ChipData(label))
                       .toList(),
-                  onChanged: (val) => safeSetState(
-                      () => _model.choiceChipsValue = val?.firstOrNull),
+                  onChanged: (val) =>
+                      safeSetState(() => _model.choiceChipsValues = val),
                   selectedChipStyle: ChipStyle(
                     backgroundColor: Color(0xFF202020),
                     textStyle: FlutterFlowTheme.of(context).bodyMedium.override(
@@ -278,11 +279,12 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                   ),
                   chipSpacing: 8.0,
                   rowSpacing: 8.0,
-                  multiselect: false,
+                  multiselect: true,
+                  initialized: _model.choiceChipsValues != null,
                   alignment: WrapAlignment.start,
                   controller: _model.choiceChipsValueController ??=
                       FormFieldController<List<String>>(
-                    [],
+                    containerBuilderPostsRecord.tags,
                   ),
                   wrapped: true,
                 ),
