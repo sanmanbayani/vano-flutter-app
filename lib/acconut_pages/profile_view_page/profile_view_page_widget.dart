@@ -6,8 +6,6 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart'
-    as smooth_page_indicator;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'profile_view_page_model.dart';
@@ -150,112 +148,6 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                 child: Column(
                   mainAxisSize: MainAxisSize.max,
                   children: [
-                    Expanded(
-                      child: Container(
-                        width: double.infinity,
-                        height: 240.0,
-                        child: Stack(
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 40.0),
-                              child: PageView(
-                                controller: _model.pageViewController ??=
-                                    PageController(initialPage: 0),
-                                scrollDirection: Axis.horizontal,
-                                children: [
-                                  Column(
-                                    mainAxisSize: MainAxisSize.max,
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
-                                        child: Image.network(
-                                          'https://picsum.photos/seed/357/600',
-                                          width:
-                                              MediaQuery.sizeOf(context).width *
-                                                  1.0,
-                                          height: 197.79,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Column(
-                                    mainAxisSize: MainAxisSize.max,
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
-                                        child: Image.network(
-                                          'https://picsum.photos/seed/357/600',
-                                          width:
-                                              MediaQuery.sizeOf(context).width *
-                                                  1.0,
-                                          height: 197.8,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Column(
-                                    mainAxisSize: MainAxisSize.max,
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
-                                        child: Image.network(
-                                          'https://picsum.photos/seed/357/600',
-                                          width:
-                                              MediaQuery.sizeOf(context).width *
-                                                  1.0,
-                                          height: 197.8,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Align(
-                              alignment: AlignmentDirectional(0.0, 1.0),
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 16.0),
-                                child:
-                                    smooth_page_indicator.SmoothPageIndicator(
-                                  controller: _model.pageViewController ??=
-                                      PageController(initialPage: 0),
-                                  count: 3,
-                                  axisDirection: Axis.horizontal,
-                                  onDotClicked: (i) async {
-                                    await _model.pageViewController!
-                                        .animateToPage(
-                                      i,
-                                      duration: Duration(milliseconds: 500),
-                                      curve: Curves.ease,
-                                    );
-                                    safeSetState(() {});
-                                  },
-                                  effect: smooth_page_indicator.SlideEffect(
-                                    spacing: 8.0,
-                                    radius: 8.0,
-                                    dotWidth: 8.0,
-                                    dotHeight: 8.0,
-                                    dotColor:
-                                        FlutterFlowTheme.of(context).accent1,
-                                    activeDotColor:
-                                        FlutterFlowTheme.of(context).primary,
-                                    paintStyle: PaintingStyle.fill,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                     Padding(
                       padding:
                           EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 12.0),
@@ -333,9 +225,9 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                   mainAxisSize: MainAxisSize.max,
                                   children: [
                                     Icon(
-                                      Icons.circle,
+                                      Icons.navigation,
                                       color: Colors.blue,
-                                      size: 8.0,
+                                      size: 16.0,
                                     ),
                                     Text(
                                       'Heading towards New Mexico',
@@ -469,13 +361,11 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                   child: AuthUserStreamWidget(
                                     builder: (context) =>
                                         FlutterFlowChoiceChips(
-                                      options: [
-                                        ChipData('Travel Companion'),
-                                        ChipData('Meet new Friends'),
-                                        ChipData('Dating/ Relationship'),
-                                        ChipData('Activity buddies'),
-                                        ChipData('Van-building help')
-                                      ],
+                                      options: (currentUserDocument?.intent
+                                                  .toList() ??
+                                              [])
+                                          .map((label) => ChipData(label))
+                                          .toList(),
                                       onChanged: true
                                           ? null
                                           : (val) => safeSetState(() =>
@@ -533,9 +423,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryBackground,
+                                              color: Colors.white,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -566,9 +454,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                       controller:
                                           _model.choiceChipsValueController1 ??=
                                               FormFieldController<List<String>>(
-                                        (currentUserDocument?.intent
-                                                .toList() ??
-                                            []),
+                                        [],
                                       ),
                                       wrapped: true,
                                     ),
@@ -675,9 +561,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryBackground,
+                                              color: Colors.white,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -754,15 +638,11 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                   child: AuthUserStreamWidget(
                                     builder: (context) =>
                                         FlutterFlowChoiceChips(
-                                      options: [
-                                        ChipData('Hiking'),
-                                        ChipData('Road Trips'),
-                                        ChipData('Coffee'),
-                                        ChipData('Surfing'),
-                                        ChipData('Rock Climbing'),
-                                        ChipData('DIY Repairs'),
-                                        ChipData('Nomad Meetups')
-                                      ],
+                                      options: (currentUserDocument?.activities
+                                                  .toList() ??
+                                              [])
+                                          .map((label) => ChipData(label))
+                                          .toList(),
                                       onChanged: true
                                           ? null
                                           : (val) => safeSetState(() =>
@@ -820,9 +700,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryBackground,
+                                              color: Colors.white,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -962,9 +840,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryBackground,
+                                              color: Colors.white,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)

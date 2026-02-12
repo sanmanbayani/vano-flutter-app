@@ -1,10 +1,9 @@
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
-import 'apply_for_access_page01_widget.dart' show ApplyForAccessPage01Widget;
+import 'onboarding_page02_widget.dart' show OnboardingPage02Widget;
 import 'package:flutter/material.dart';
 
-class ApplyForAccessPage01Model
-    extends FlutterFlowModel<ApplyForAccessPage01Widget> {
+class OnboardingPage02Model extends FlutterFlowModel<OnboardingPage02Widget> {
   ///  State fields for stateful widgets in this page.
 
   bool isDataUploading_userPhotoLocal = false;
@@ -23,8 +22,6 @@ class ApplyForAccessPage01Model
   FocusNode? ageTextFieldFocusNode;
   TextEditingController? ageTextFieldTextController;
   String? Function(BuildContext, String?)? ageTextFieldTextControllerValidator;
-  // State field(s) for PlacePicker widget.
-  FFPlace placePickerValue = FFPlace();
   bool isDataUploading_userPhotoFirebase = false;
   FFUploadedFile uploadedLocalFile_userPhotoFirebase =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');

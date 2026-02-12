@@ -104,8 +104,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                             ChipData('Travel Companion'),
                             ChipData('Friends'),
                             ChipData('Dating'),
-                            ChipData('Activity Buddies'),
-                            ChipData('Van-building help')
+                            ChipData('Activity Buddies')
                           ],
                           onChanged: (val) async {
                             safeSetState(() => _model.intentChipsValues = val);
@@ -140,11 +139,10 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                             iconColor: FlutterFlowTheme.of(context).info,
                             iconSize: 16.0,
                             elevation: 0.0,
-                            borderRadius: BorderRadius.circular(8.0),
+                            borderRadius: BorderRadius.circular(24.0),
                           ),
                           unselectedChipStyle: ChipStyle(
-                            backgroundColor: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            backgroundColor: Color(0xFF0D0D0D),
                             textStyle: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -156,8 +154,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                         .bodyMedium
                                         .fontStyle,
                                   ),
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryText,
+                                  color: Colors.white,
                                   letterSpacing: 0.0,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .bodyMedium
@@ -166,13 +163,14 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                       .bodyMedium
                                       .fontStyle,
                                 ),
-                            iconColor:
-                                FlutterFlowTheme.of(context).secondaryText,
+                            iconColor: Colors.white,
                             iconSize: 16.0,
+                            labelPadding: EdgeInsetsDirectional.fromSTEB(
+                                12.0, 4.0, 12.0, 4.0),
                             elevation: 0.0,
-                            borderRadius: BorderRadius.circular(8.0),
+                            borderRadius: BorderRadius.circular(24.0),
                           ),
-                          chipSpacing: 8.0,
+                          chipSpacing: 10.0,
                           rowSpacing: 8.0,
                           multiselect: true,
                           initialized: _model.intentChipsValues != null,
@@ -226,7 +224,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                   _model.selectedIntent.isNotEmpty
                                       ? _model.selectedIntent
                                       : _model.emptyIntentList),
-                          limit: 4,
+                          limit: 20,
                         ),
                         builder: (context, snapshot) {
                           // Customize what your widget looks like when it's loading.
@@ -257,7 +255,10 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                 return Stack(
                                   children: [
                                     Container(
-                                      decoration: BoxDecoration(),
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(16.0),
+                                      ),
                                       child: ClipRRect(
                                         borderRadius:
                                             BorderRadius.circular(0.0),
@@ -494,21 +495,36 @@ class _HomePageWidgetState extends State<HomePageWidget> {
 
                                                         return FFButtonWidget(
                                                           onPressed: () async {
+                                                            _model.addToParticipantsList(
+                                                                currentUserReference!);
+                                                            safeSetState(() {});
+                                                            _model.addToParticipantsList(
+                                                                carouselUsersRecord
+                                                                    .reference);
+                                                            safeSetState(() {});
+
                                                             await InterestsRecord
                                                                 .collection
                                                                 .doc()
-                                                                .set(
-                                                                    createInterestsRecordData(
-                                                                  fromUserRef:
-                                                                      currentUserReference,
-                                                                  toUserRef:
-                                                                      carouselUsersRecord
-                                                                          .reference,
-                                                                  status:
-                                                                      'Sent',
-                                                                  createdAt:
-                                                                      getCurrentTimestamp,
-                                                                ));
+                                                                .set({
+                                                              ...createInterestsRecordData(
+                                                                fromUserRef:
+                                                                    currentUserReference,
+                                                                toUserRef:
+                                                                    carouselUsersRecord
+                                                                        .reference,
+                                                                status: 'Sent',
+                                                                createdAt:
+                                                                    getCurrentTimestamp,
+                                                              ),
+                                                              ...mapToFirestore(
+                                                                {
+                                                                  'participants':
+                                                                      _model
+                                                                          .participantsList,
+                                                                },
+                                                              ),
+                                                            });
                                                           },
                                                           text: buttonInterestsRecordList
                                                                   .isNotEmpty
@@ -597,10 +613,14 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                                                     .viewInsetsOf(
                                                                         context),
                                                                 child:
-                                                                    ViewProfileBottomsheetWidget(
-                                                                  userRef:
-                                                                      carouselUsersRecord
-                                                                          .reference,
+                                                                    Container(
+                                                                  height: 60.0,
+                                                                  child:
+                                                                      ViewProfileBottomsheetWidget(
+                                                                    userRef:
+                                                                        carouselUsersRecord
+                                                                            .reference,
+                                                                  ),
                                                                 ),
                                                               ),
                                                             );
@@ -687,7 +707,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                 disableCenter: true,
                                 enlargeCenterPage: true,
                                 enlargeFactor: 0.25,
-                                enableInfiniteScroll: true,
+                                enableInfiniteScroll: false,
                                 scrollDirection: Axis.horizontal,
                                 autoPlay: false,
                                 onPageChanged: (index, _) =>
@@ -732,6 +752,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                             Container(
                               decoration: BoxDecoration(
                                 color: Color(0xFF080808),
+                                borderRadius: BorderRadius.circular(8.0),
                                 border: Border.all(
                                   color: Color(0xFF262626),
                                   width: 1.5,
@@ -741,11 +762,19 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                 mainAxisSize: MainAxisSize.max,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Image.asset(
-                                    'assets/images/Hiking_guy.png',
-                                    width: 90.0,
-                                    height: 90.0,
-                                    fit: BoxFit.cover,
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.only(
+                                      bottomLeft: Radius.circular(8.0),
+                                      bottomRight: Radius.circular(0.0),
+                                      topLeft: Radius.circular(8.0),
+                                      topRight: Radius.circular(0.0),
+                                    ),
+                                    child: Image.asset(
+                                      'assets/images/Hiking_guy.png',
+                                      width: 90.0,
+                                      height: 90.0,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                   Column(
                                     mainAxisSize: MainAxisSize.max,
@@ -759,7 +788,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                             .bodyMedium
                                             .override(
                                               font: GoogleFonts.inter(
-                                                fontWeight: FontWeight.bold,
+                                                fontWeight: FontWeight.w500,
                                                 fontStyle:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium
@@ -768,7 +797,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                               color: Colors.white,
                                               fontSize: 20.0,
                                               letterSpacing: 0.0,
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w500,
                                               fontStyle:
                                                   FlutterFlowTheme.of(context)
                                                       .bodyMedium
@@ -805,18 +834,9 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                             Container(
                               decoration: BoxDecoration(
                                 color: Color(0xFF080808),
-                                boxShadow: [
-                                  BoxShadow(
-                                    blurRadius: 4.0,
-                                    color: Color(0x33FFCB47),
-                                    offset: Offset(
-                                      0.0,
-                                      2.0,
-                                    ),
-                                  )
-                                ],
+                                borderRadius: BorderRadius.circular(8.0),
                                 border: Border.all(
-                                  color: Color(0xFFE3A952),
+                                  color: Color(0xFF262626),
                                   width: 1.5,
                                 ),
                               ),
@@ -824,11 +844,19 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                 mainAxisSize: MainAxisSize.max,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Image.asset(
-                                    'assets/images/Van_and_Woman.png',
-                                    width: 90.0,
-                                    height: 90.0,
-                                    fit: BoxFit.cover,
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.only(
+                                      bottomLeft: Radius.circular(8.0),
+                                      bottomRight: Radius.circular(0.0),
+                                      topLeft: Radius.circular(8.0),
+                                      topRight: Radius.circular(0.0),
+                                    ),
+                                    child: Image.asset(
+                                      'assets/images/Van_and_Woman.png',
+                                      width: 90.0,
+                                      height: 90.0,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                   Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
@@ -869,7 +897,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                               .bodyMedium
                                               .override(
                                                 font: GoogleFonts.inter(
-                                                  fontWeight: FontWeight.bold,
+                                                  fontWeight: FontWeight.w500,
                                                   fontStyle:
                                                       FlutterFlowTheme.of(
                                                               context)
@@ -879,7 +907,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                                 color: Colors.white,
                                                 fontSize: 20.0,
                                                 letterSpacing: 0.0,
-                                                fontWeight: FontWeight.bold,
+                                                fontWeight: FontWeight.w500,
                                                 fontStyle:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium
@@ -925,13 +953,14 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Stack(
-                        alignment: AlignmentDirectional(0.0, 0.0),
+                        alignment: AlignmentDirectional(0.0, -0.5),
                         children: [
                           Image.asset(
                             'assets/images/Homepage-bottom-image.png',
                             width: 448.7,
-                            height: 450.0,
-                            fit: BoxFit.fill,
+                            height: 301.1,
+                            fit: BoxFit.cover,
+                            alignment: Alignment(0.0, 0.0),
                           ),
                           Row(
                             mainAxisSize: MainAxisSize.min,

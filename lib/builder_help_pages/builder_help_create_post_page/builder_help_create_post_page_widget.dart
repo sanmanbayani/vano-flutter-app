@@ -441,9 +441,12 @@ class _BuilderHelpCreatePostPageWidgetState
                                   ),
                             ),
                             FlutterFlowPlacePicker(
-                              iOSGoogleMapsApiKey: '',
-                              androidGoogleMapsApiKey: '',
-                              webGoogleMapsApiKey: '',
+                              iOSGoogleMapsApiKey:
+                                  'AIzaSyD6N3FtW2hNckDSqwXjUWwNaei99XOnRsw',
+                              androidGoogleMapsApiKey:
+                                  'AIzaSyDGbih3wBuilGo0JFEjCxW0HRwq8G0IAms',
+                              webGoogleMapsApiKey:
+                                  'AIzaSyCVRZsWLhwgmq3V8Ev_p5e24opAblm8HPE',
                               onSelect: (place) async {
                                 safeSetState(
                                     () => _model.locationLabelValue = place);

@@ -10,31 +10,29 @@ import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'apply_for_access_page02_model.dart';
-export 'apply_for_access_page02_model.dart';
+import 'onboarding_page06_model.dart';
+export 'onboarding_page06_model.dart';
 
-/// ApplyForAccessPage02
-class ApplyForAccessPage02Widget extends StatefulWidget {
-  const ApplyForAccessPage02Widget({super.key});
+/// OnboardingPage06
+class OnboardingPage06Widget extends StatefulWidget {
+  const OnboardingPage06Widget({super.key});
 
-  static String routeName = 'ApplyForAccessPage02';
-  static String routePath = '/applyForAccessPage02';
+  static String routeName = 'OnboardingPage06';
+  static String routePath = '/onboardingPage06';
 
   @override
-  State<ApplyForAccessPage02Widget> createState() =>
-      _ApplyForAccessPage02WidgetState();
+  State<OnboardingPage06Widget> createState() => _OnboardingPage06WidgetState();
 }
 
-class _ApplyForAccessPage02WidgetState
-    extends State<ApplyForAccessPage02Widget> {
-  late ApplyForAccessPage02Model _model;
+class _OnboardingPage06WidgetState extends State<OnboardingPage06Widget> {
+  late OnboardingPage06Model _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => ApplyForAccessPage02Model());
+    _model = createModel(context, () => OnboardingPage06Model());
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
@@ -242,7 +240,7 @@ class _ApplyForAccessPage02WidgetState
                               ),
                               wrapped: true,
                             ),
-                          ].divide(SizedBox(height: 24.0)),
+                          ].divide(SizedBox(height: 16.0)),
                         ),
                         Divider(
                           thickness: 1.0,
@@ -275,7 +273,6 @@ class _ApplyForAccessPage02WidgetState
                               options: [
                                 'Less than 6 months',
                                 '6-12 months',
-                                'Converted Bus',
                                 '1-3 years',
                                 '3+ years'
                               ].toList(),
@@ -333,96 +330,7 @@ class _ApplyForAccessPage02WidgetState
                               horizontalAlignment: WrapAlignment.start,
                               verticalAlignment: WrapCrossAlignment.start,
                             ),
-                          ].divide(SizedBox(height: 24.0)),
-                        ),
-                        Divider(
-                          thickness: 1.0,
-                          color: Color(0xFF333333),
-                        ),
-                        Column(
-                          mainAxisSize: MainAxisSize.max,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              'Travelling right now?',
-                              style: FlutterFlowTheme.of(context)
-                                  .headlineMedium
-                                  .override(
-                                    font: GoogleFonts.interTight(
-                                      fontWeight: FontWeight.w600,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .headlineMedium
-                                          .fontStyle,
-                                    ),
-                                    color: Colors.white,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FontWeight.w600,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .headlineMedium
-                                        .fontStyle,
-                                  ),
-                            ),
-                            FlutterFlowRadioButton(
-                              options: [
-                                'Yes',
-                                'No, Staying on roads',
-                                'Planning to start soon'
-                              ].toList(),
-                              onChanged: (val) => safeSetState(() {}),
-                              controller: _model
-                                      .travellingNowRadioBtnValueController ??=
-                                  FormFieldController<String>(null),
-                              optionHeight: 40.0,
-                              textStyle: FlutterFlowTheme.of(context)
-                                  .labelMedium
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .labelMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .labelMedium
-                                          .fontStyle,
-                                    ),
-                                    color: Colors.white,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .labelMedium
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .labelMedium
-                                        .fontStyle,
-                                  ),
-                              selectedTextStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
-                                    color: Colors.white,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontStyle,
-                                  ),
-                              buttonPosition: RadioButtonPosition.left,
-                              direction: Axis.vertical,
-                              radioButtonColor:
-                                  FlutterFlowTheme.of(context).primary,
-                              inactiveRadioButtonColor: Colors.white,
-                              toggleable: false,
-                              horizontalAlignment: WrapAlignment.start,
-                              verticalAlignment: WrapCrossAlignment.start,
-                            ),
-                          ].divide(SizedBox(height: 24.0)),
+                          ].divide(SizedBox(height: 16.0)),
                         ),
                         Column(
                           mainAxisSize: MainAxisSize.max,
@@ -433,12 +341,10 @@ class _ApplyForAccessPage02WidgetState
                                     .update(createUsersRecordData(
                                   livingMode: _model.livingModeChipsValue,
                                   yearsOnRoad: _model.yearsOnRoadRadioBtnValue,
-                                  travellingNow:
-                                      _model.travellingNowRadioBtnValue,
                                 ));
 
                                 context.pushNamed(
-                                    ApplyForAccessPage03Widget.routeName);
+                                    OnboardingPage07Widget.routeName);
                               },
                               text: 'Continue',
                               options: FFButtonOptions(
@@ -470,41 +376,6 @@ class _ApplyForAccessPage02WidgetState
                                     ),
                                 elevation: 0.0,
                                 borderRadius: BorderRadius.circular(0.0),
-                              ),
-                            ),
-                            FFButtonWidget(
-                              onPressed: () {
-                                print('Button pressed ...');
-                              },
-                              text: 'Save as Draft',
-                              options: FFButtonOptions(
-                                width: double.infinity,
-                                height: 56.0,
-                                padding: EdgeInsets.all(8.0),
-                                iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
-                                color: Colors.black,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .titleMedium
-                                    .override(
-                                      font: GoogleFonts.interTight(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleMedium
-                                            .fontStyle,
-                                      ),
-                                      color: Colors.white,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleMedium
-                                          .fontStyle,
-                                    ),
-                                elevation: 0.0,
                               ),
                             ),
                           ].divide(SizedBox(height: 16.0)),

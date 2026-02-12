@@ -629,8 +629,7 @@ class _SignupPageWidgetState extends State<SignupPageWidget> {
                           ));
 
                       context.pushNamedAuth(
-                          ApplyForAccessPage00Widget.routeName,
-                          context.mounted);
+                          OnboardingPage01Widget.routeName, context.mounted);
                     },
                     text: 'Create Account',
                     options: FFButtonOptions(

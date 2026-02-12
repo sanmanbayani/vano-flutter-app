@@ -7,15 +7,6 @@ import 'package:flutter/material.dart';
 class ProfileEditPageModel extends FlutterFlowModel<ProfileEditPageWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for ImageScrollPageview widget.
-  PageController? imageScrollPageviewController;
-
-  int get imageScrollPageviewCurrentIndex =>
-      imageScrollPageviewController != null &&
-              imageScrollPageviewController!.hasClients &&
-              imageScrollPageviewController!.page != null
-          ? imageScrollPageviewController!.page!.round()
-          : 0;
   // State field(s) for BioTextField widget.
   FocusNode? bioTextFieldFocusNode;
   TextEditingController? bioTextFieldTextController;

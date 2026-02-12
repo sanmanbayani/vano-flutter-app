@@ -126,6 +126,66 @@ class UsersRecord extends FirestoreRecord {
   String get photo3 => _photo3 ?? '';
   bool hasPhoto3() => _photo3 != null;
 
+  // "current_location_name" field.
+  String? _currentLocationName;
+  String get currentLocationName => _currentLocationName ?? '';
+  bool hasCurrentLocationName() => _currentLocationName != null;
+
+  // "travel_mode" field.
+  String? _travelMode;
+  String get travelMode => _travelMode ?? '';
+  bool hasTravelMode() => _travelMode != null;
+
+  // "destination_name" field.
+  String? _destinationName;
+  String get destinationName => _destinationName ?? '';
+  bool hasDestinationName() => _destinationName != null;
+
+  // "location_updated_time" field.
+  DateTime? _locationUpdatedTime;
+  DateTime? get locationUpdatedTime => _locationUpdatedTime;
+  bool hasLocationUpdatedTime() => _locationUpdatedTime != null;
+
+  // "current_city" field.
+  String? _currentCity;
+  String get currentCity => _currentCity ?? '';
+  bool hasCurrentCity() => _currentCity != null;
+
+  // "destination_city" field.
+  String? _destinationCity;
+  String get destinationCity => _destinationCity ?? '';
+  bool hasDestinationCity() => _destinationCity != null;
+
+  // "current_state" field.
+  String? _currentState;
+  String get currentState => _currentState ?? '';
+  bool hasCurrentState() => _currentState != null;
+
+  // "destination_state" field.
+  String? _destinationState;
+  String get destinationState => _destinationState ?? '';
+  bool hasDestinationState() => _destinationState != null;
+
+  // "destination_latlng" field.
+  LatLng? _destinationLatlng;
+  LatLng? get destinationLatlng => _destinationLatlng;
+  bool hasDestinationLatlng() => _destinationLatlng != null;
+
+  // "current_latlng" field.
+  LatLng? _currentLatlng;
+  LatLng? get currentLatlng => _currentLatlng;
+  bool hasCurrentLatlng() => _currentLatlng != null;
+
+  // "current_country" field.
+  String? _currentCountry;
+  String get currentCountry => _currentCountry ?? '';
+  bool hasCurrentCountry() => _currentCountry != null;
+
+  // "destination_country" field.
+  String? _destinationCountry;
+  String get destinationCountry => _destinationCountry ?? '';
+  bool hasDestinationCountry() => _destinationCountry != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -149,6 +209,18 @@ class UsersRecord extends FirestoreRecord {
     _petPreference = snapshotData['pet_preference'] as String?;
     _photo2 = snapshotData['photo_2'] as String?;
     _photo3 = snapshotData['photo_3'] as String?;
+    _currentLocationName = snapshotData['current_location_name'] as String?;
+    _travelMode = snapshotData['travel_mode'] as String?;
+    _destinationName = snapshotData['destination_name'] as String?;
+    _locationUpdatedTime = snapshotData['location_updated_time'] as DateTime?;
+    _currentCity = snapshotData['current_city'] as String?;
+    _destinationCity = snapshotData['destination_city'] as String?;
+    _currentState = snapshotData['current_state'] as String?;
+    _destinationState = snapshotData['destination_state'] as String?;
+    _destinationLatlng = snapshotData['destination_latlng'] as LatLng?;
+    _currentLatlng = snapshotData['current_latlng'] as LatLng?;
+    _currentCountry = snapshotData['current_country'] as String?;
+    _destinationCountry = snapshotData['destination_country'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -205,6 +277,18 @@ Map<String, dynamic> createUsersRecordData({
   String? petPreference,
   String? photo2,
   String? photo3,
+  String? currentLocationName,
+  String? travelMode,
+  String? destinationName,
+  DateTime? locationUpdatedTime,
+  String? currentCity,
+  String? destinationCity,
+  String? currentState,
+  String? destinationState,
+  LatLng? destinationLatlng,
+  LatLng? currentLatlng,
+  String? currentCountry,
+  String? destinationCountry,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -228,6 +312,18 @@ Map<String, dynamic> createUsersRecordData({
       'pet_preference': petPreference,
       'photo_2': photo2,
       'photo_3': photo3,
+      'current_location_name': currentLocationName,
+      'travel_mode': travelMode,
+      'destination_name': destinationName,
+      'location_updated_time': locationUpdatedTime,
+      'current_city': currentCity,
+      'destination_city': destinationCity,
+      'current_state': currentState,
+      'destination_state': destinationState,
+      'destination_latlng': destinationLatlng,
+      'current_latlng': currentLatlng,
+      'current_country': currentCountry,
+      'destination_country': destinationCountry,
     }.withoutNulls,
   );
 
@@ -261,7 +357,19 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         listEquality.equals(e1?.activities, e2?.activities) &&
         e1?.petPreference == e2?.petPreference &&
         e1?.photo2 == e2?.photo2 &&
-        e1?.photo3 == e2?.photo3;
+        e1?.photo3 == e2?.photo3 &&
+        e1?.currentLocationName == e2?.currentLocationName &&
+        e1?.travelMode == e2?.travelMode &&
+        e1?.destinationName == e2?.destinationName &&
+        e1?.locationUpdatedTime == e2?.locationUpdatedTime &&
+        e1?.currentCity == e2?.currentCity &&
+        e1?.destinationCity == e2?.destinationCity &&
+        e1?.currentState == e2?.currentState &&
+        e1?.destinationState == e2?.destinationState &&
+        e1?.destinationLatlng == e2?.destinationLatlng &&
+        e1?.currentLatlng == e2?.currentLatlng &&
+        e1?.currentCountry == e2?.currentCountry &&
+        e1?.destinationCountry == e2?.destinationCountry;
   }
 
   @override
@@ -287,7 +395,19 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.activities,
         e?.petPreference,
         e?.photo2,
-        e?.photo3
+        e?.photo3,
+        e?.currentLocationName,
+        e?.travelMode,
+        e?.destinationName,
+        e?.locationUpdatedTime,
+        e?.currentCity,
+        e?.destinationCity,
+        e?.currentState,
+        e?.destinationState,
+        e?.destinationLatlng,
+        e?.currentLatlng,
+        e?.currentCountry,
+        e?.destinationCountry
       ]);
 
   @override

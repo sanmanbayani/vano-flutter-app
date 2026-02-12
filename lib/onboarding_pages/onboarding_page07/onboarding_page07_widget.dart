@@ -9,31 +9,29 @@ import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'apply_for_access_page03_model.dart';
-export 'apply_for_access_page03_model.dart';
+import 'onboarding_page07_model.dart';
+export 'onboarding_page07_model.dart';
 
-/// ApplyForAccessPage03
-class ApplyForAccessPage03Widget extends StatefulWidget {
-  const ApplyForAccessPage03Widget({super.key});
+/// OnboardingPage07
+class OnboardingPage07Widget extends StatefulWidget {
+  const OnboardingPage07Widget({super.key});
 
-  static String routeName = 'ApplyForAccessPage03';
-  static String routePath = '/applyForAccessPage03';
+  static String routeName = 'OnboardingPage07';
+  static String routePath = '/onboardingPage07';
 
   @override
-  State<ApplyForAccessPage03Widget> createState() =>
-      _ApplyForAccessPage03WidgetState();
+  State<OnboardingPage07Widget> createState() => _OnboardingPage07WidgetState();
 }
 
-class _ApplyForAccessPage03WidgetState
-    extends State<ApplyForAccessPage03Widget> {
-  late ApplyForAccessPage03Model _model;
+class _OnboardingPage07WidgetState extends State<OnboardingPage07Widget> {
+  late OnboardingPage07Model _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => ApplyForAccessPage03Model());
+    _model = createModel(context, () => OnboardingPage07Model());
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
@@ -160,8 +158,7 @@ class _ApplyForAccessPage03WidgetState
                                     ChipData('Meet new friends'),
                                     ChipData('Dating/ Relationship'),
                                     ChipData('Travel Companion'),
-                                    ChipData('Activity Buddies'),
-                                    ChipData('Van-building help')
+                                    ChipData('Activity Buddies')
                                   ],
                                   onChanged: (val) => safeSetState(
                                       () => _model.intentChipsValues = val),
@@ -253,7 +250,7 @@ class _ApplyForAccessPage03WidgetState
                         Column(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.end,
-                          crossAxisAlignment: CrossAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             FFButtonWidget(
                               onPressed: () async {
@@ -309,41 +306,6 @@ class _ApplyForAccessPage03WidgetState
                                     ),
                                 elevation: 0.0,
                                 borderRadius: BorderRadius.circular(0.0),
-                              ),
-                            ),
-                            FFButtonWidget(
-                              onPressed: () {
-                                print('Button pressed ...');
-                              },
-                              text: 'Save as Draft',
-                              options: FFButtonOptions(
-                                width: double.infinity,
-                                height: 56.0,
-                                padding: EdgeInsets.all(8.0),
-                                iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
-                                color: Colors.black,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .titleMedium
-                                    .override(
-                                      font: GoogleFonts.interTight(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleMedium
-                                            .fontStyle,
-                                      ),
-                                      color: Colors.white,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleMedium
-                                          .fontStyle,
-                                    ),
-                                elevation: 0.0,
                               ),
                             ),
                           ].divide(SizedBox(height: 16.0)),

@@ -5,31 +5,29 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'apply_for_access_page00_model.dart';
-export 'apply_for_access_page00_model.dart';
+import 'onboarding_page01_model.dart';
+export 'onboarding_page01_model.dart';
 
-/// ApplyForAccessPage00
-class ApplyForAccessPage00Widget extends StatefulWidget {
-  const ApplyForAccessPage00Widget({super.key});
+/// OnboardingPage01
+class OnboardingPage01Widget extends StatefulWidget {
+  const OnboardingPage01Widget({super.key});
 
-  static String routeName = 'ApplyForAccessPage00';
-  static String routePath = '/applyForAccessPage00';
+  static String routeName = 'OnboardingPage01';
+  static String routePath = '/onboardingPage01';
 
   @override
-  State<ApplyForAccessPage00Widget> createState() =>
-      _ApplyForAccessPage00WidgetState();
+  State<OnboardingPage01Widget> createState() => _OnboardingPage01WidgetState();
 }
 
-class _ApplyForAccessPage00WidgetState
-    extends State<ApplyForAccessPage00Widget> {
-  late ApplyForAccessPage00Model _model;
+class _OnboardingPage01WidgetState extends State<OnboardingPage01Widget> {
+  late OnboardingPage01Model _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => ApplyForAccessPage00Model());
+    _model = createModel(context, () => OnboardingPage01Model());
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
@@ -383,8 +381,7 @@ class _ApplyForAccessPage00WidgetState
                     children: [
                       FFButtonWidget(
                         onPressed: () async {
-                          context
-                              .pushNamed(ApplyForAccessPage01Widget.routeName);
+                          context.pushNamed(OnboardingPage02Widget.routeName);
                         },
                         text: 'Apply for access',
                         icon: Icon(

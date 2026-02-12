@@ -27,6 +27,19 @@ class HomePageModel extends FlutterFlowModel<HomePageWidget> {
   void updateEmptyIntentListAtIndex(int index, Function(String) updateFn) =>
       emptyIntentList[index] = updateFn(emptyIntentList[index]);
 
+  List<DocumentReference> participantsList = [];
+  void addToParticipantsList(DocumentReference item) =>
+      participantsList.add(item);
+  void removeFromParticipantsList(DocumentReference item) =>
+      participantsList.remove(item);
+  void removeAtIndexFromParticipantsList(int index) =>
+      participantsList.removeAt(index);
+  void insertAtIndexInParticipantsList(int index, DocumentReference item) =>
+      participantsList.insert(index, item);
+  void updateParticipantsListAtIndex(
+          int index, Function(DocumentReference) updateFn) =>
+      participantsList[index] = updateFn(participantsList[index]);
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for IntentChips widget.

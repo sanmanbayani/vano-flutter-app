@@ -1,10 +1,9 @@
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
-import 'apply_for_access_page00_widget.dart' show ApplyForAccessPage00Widget;
+import 'onboarding_page01_widget.dart' show OnboardingPage01Widget;
 import 'package:flutter/material.dart';
 
-class ApplyForAccessPage00Model
-    extends FlutterFlowModel<ApplyForAccessPage00Widget> {
+class OnboardingPage01Model extends FlutterFlowModel<OnboardingPage01Widget> {
   @override
   void initState(BuildContext context) {}
 

@@ -463,7 +463,7 @@ class _ViewProfileBottomsheetWidgetState
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              'Consultant by weeekday, explorer by weekend. Here for hikes, road trips and great coffee lovers!',
+                              containerUsersRecord.bio,
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -520,15 +520,9 @@ class _ViewProfileBottomsheetWidgetState
                         Container(
                           decoration: BoxDecoration(),
                           child: FlutterFlowChoiceChips(
-                            options: [
-                              ChipData('Hiking'),
-                              ChipData('Road Trips'),
-                              ChipData('Coffee'),
-                              ChipData('Surfing'),
-                              ChipData('Rock Climbing'),
-                              ChipData('DIY Repairs'),
-                              ChipData('Nomad Meetups')
-                            ],
+                            options: containerUsersRecord.activities
+                                .map((label) => ChipData(label))
+                                .toList(),
                             onChanged: true
                                 ? null
                                 : (val) => safeSetState(() => _model
