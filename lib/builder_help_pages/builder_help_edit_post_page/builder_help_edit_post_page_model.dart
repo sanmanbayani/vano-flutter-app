@@ -30,8 +30,6 @@ class BuilderHelpEditPostPageModel
   TextEditingController? descriptionTextFieldTextController;
   String? Function(BuildContext, String?)?
       descriptionTextFieldTextControllerValidator;
-  // State field(s) for LocationLabel widget.
-  FFPlace locationLabelValue = FFPlace();
   // State field(s) for TagsChips widget.
   FormFieldController<List<String>>? tagsChipsValueController;
   List<String>? get tagsChipsValues => tagsChipsValueController?.value;

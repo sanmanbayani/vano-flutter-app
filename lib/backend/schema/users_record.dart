@@ -186,6 +186,21 @@ class UsersRecord extends FirestoreRecord {
   String get destinationCountry => _destinationCountry ?? '';
   bool hasDestinationCountry() => _destinationCountry != null;
 
+  // "van_type" field.
+  String? _vanType;
+  String get vanType => _vanType ?? '';
+  bool hasVanType() => _vanType != null;
+
+  // "converted_bus_type" field.
+  String? _convertedBusType;
+  String get convertedBusType => _convertedBusType ?? '';
+  bool hasConvertedBusType() => _convertedBusType != null;
+
+  // "car_tent_type" field.
+  String? _carTentType;
+  String get carTentType => _carTentType ?? '';
+  bool hasCarTentType() => _carTentType != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -221,6 +236,9 @@ class UsersRecord extends FirestoreRecord {
     _currentLatlng = snapshotData['current_latlng'] as LatLng?;
     _currentCountry = snapshotData['current_country'] as String?;
     _destinationCountry = snapshotData['destination_country'] as String?;
+    _vanType = snapshotData['van_type'] as String?;
+    _convertedBusType = snapshotData['converted_bus_type'] as String?;
+    _carTentType = snapshotData['car_tent_type'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -289,6 +307,9 @@ Map<String, dynamic> createUsersRecordData({
   LatLng? currentLatlng,
   String? currentCountry,
   String? destinationCountry,
+  String? vanType,
+  String? convertedBusType,
+  String? carTentType,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -324,6 +345,9 @@ Map<String, dynamic> createUsersRecordData({
       'current_latlng': currentLatlng,
       'current_country': currentCountry,
       'destination_country': destinationCountry,
+      'van_type': vanType,
+      'converted_bus_type': convertedBusType,
+      'car_tent_type': carTentType,
     }.withoutNulls,
   );
 
@@ -369,7 +393,10 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.destinationLatlng == e2?.destinationLatlng &&
         e1?.currentLatlng == e2?.currentLatlng &&
         e1?.currentCountry == e2?.currentCountry &&
-        e1?.destinationCountry == e2?.destinationCountry;
+        e1?.destinationCountry == e2?.destinationCountry &&
+        e1?.vanType == e2?.vanType &&
+        e1?.convertedBusType == e2?.convertedBusType &&
+        e1?.carTentType == e2?.carTentType;
   }
 
   @override
@@ -407,7 +434,10 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.destinationLatlng,
         e?.currentLatlng,
         e?.currentCountry,
-        e?.destinationCountry
+        e?.destinationCountry,
+        e?.vanType,
+        e?.convertedBusType,
+        e?.carTentType
       ]);
 
   @override

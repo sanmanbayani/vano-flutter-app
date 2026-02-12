@@ -30,13 +30,19 @@ class BuilderHelpCreatePostPageModel
   TextEditingController? descriptionTextFieldTextController;
   String? Function(BuildContext, String?)?
       descriptionTextFieldTextControllerValidator;
-  // State field(s) for LocationLabel widget.
-  FFPlace locationLabelValue = FFPlace();
   // State field(s) for TagsChips widget.
   FormFieldController<List<String>>? tagsChipsValueController;
   List<String>? get tagsChipsValues => tagsChipsValueController?.value;
   set tagsChipsValues(List<String>? val) =>
       tagsChipsValueController?.value = val;
+  bool isDataUploading_builderPostPhotoLocal = false;
+  FFUploadedFile uploadedLocalFile_builderPostPhotoLocal =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+
+  bool isDataUploading_builderPostPhotoFirebase = false;
+  FFUploadedFile uploadedLocalFile_builderPostPhotoFirebase =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+  String uploadedFileUrl_builderPostPhotoFirebase = '';
 
   @override
   void initState(BuildContext context) {}

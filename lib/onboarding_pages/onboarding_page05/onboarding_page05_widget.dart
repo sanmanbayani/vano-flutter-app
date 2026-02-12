@@ -114,18 +114,14 @@ class _OnboardingPage05WidgetState extends State<OnboardingPage05Widget> {
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
+                                      fontWeight: FontWeight.w500,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFFCCCCCC),
+                                    color: Color(0xFF656565),
                                     letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
+                                    fontWeight: FontWeight.w500,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
@@ -156,7 +152,7 @@ class _OnboardingPage05WidgetState extends State<OnboardingPage05Widget> {
                           buttonOptions: FFButtonOptions(
                             width: 200.0,
                             height: 40.0,
-                            color: FlutterFlowTheme.of(context).primary,
+                            color: Color(0xFF121212),
                             textStyle: FlutterFlowTheme.of(context)
                                 .titleSmall
                                 .override(

@@ -12,8 +12,8 @@ export '/interest_pages/interests_page/interests_page_widget.dart'
     show InterestsPageWidget;
 export '/onboarding_pages/onboarding_page06/onboarding_page06_widget.dart'
     show OnboardingPage06Widget;
-export '/onboarding_pages/onboarding_page07/onboarding_page07_widget.dart'
-    show OnboardingPage07Widget;
+export '/onboarding_pages/onboarding_page10/onboarding_page10_widget.dart'
+    show OnboardingPage10Widget;
 export '/application_status_pages/application_received_page/application_received_page_widget.dart'
     show ApplicationReceivedPageWidget;
 export '/application_status_pages/application_under_review_page/application_under_review_page_widget.dart'
@@ -42,3 +42,9 @@ export '/onboarding_pages/onboarding_page03/onboarding_page03_widget.dart'
     show OnboardingPage03Widget;
 export '/onboarding_pages/onboarding_page05/onboarding_page05_widget.dart'
     show OnboardingPage05Widget;
+export '/onboarding_pages/onboarding_page07/onboarding_page07_widget.dart'
+    show OnboardingPage07Widget;
+export '/onboarding_pages/onboarding_page08/onboarding_page08_widget.dart'
+    show OnboardingPage08Widget;
+export '/onboarding_pages/onboarding_page09/onboarding_page09_widget.dart'
+    show OnboardingPage09Widget;

@@ -55,7 +55,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
         key: scaffoldKey,
         backgroundColor: Color(0xFF020202),
         appBar: AppBar(
-          backgroundColor: Colors.black,
+          backgroundColor: FlutterFlowTheme.of(context).backgroundFill,
           automaticallyImplyLeading: false,
           title: Column(
             mainAxisSize: MainAxisSize.max,
@@ -138,11 +138,13 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                 ),
                             iconColor: FlutterFlowTheme.of(context).info,
                             iconSize: 16.0,
+                            labelPadding: EdgeInsetsDirectional.fromSTEB(
+                                12.0, 4.0, 12.0, 4.0),
                             elevation: 0.0,
                             borderRadius: BorderRadius.circular(24.0),
                           ),
                           unselectedChipStyle: ChipStyle(
-                            backgroundColor: Color(0xFF0D0D0D),
+                            backgroundColor: Color(0xFF131313),
                             textStyle: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -495,12 +497,14 @@ class _HomePageWidgetState extends State<HomePageWidget> {
 
                                                         return FFButtonWidget(
                                                           onPressed: () async {
-                                                            _model.addToParticipantsList(
-                                                                currentUserReference!);
-                                                            safeSetState(() {});
-                                                            _model.addToParticipantsList(
+                                                            _model.insertAtIndexInParticipantsList(
+                                                                0,
                                                                 carouselUsersRecord
                                                                     .reference);
+                                                            safeSetState(() {});
+                                                            _model.insertAtIndexInParticipantsList(
+                                                                1,
+                                                                currentUserReference!);
                                                             safeSetState(() {});
 
                                                             await InterestsRecord
@@ -582,7 +586,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        0.0),
+                                                                        4.0),
                                                           ),
                                                         );
                                                       },
@@ -682,8 +686,20 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                                           width: 1.0,
                                                         ),
                                                         borderRadius:
-                                                            BorderRadius
-                                                                .circular(0.0),
+                                                            BorderRadius.only(
+                                                          bottomLeft:
+                                                              Radius.circular(
+                                                                  0.0),
+                                                          bottomRight:
+                                                              Radius.circular(
+                                                                  0.0),
+                                                          topLeft:
+                                                              Radius.circular(
+                                                                  4.0),
+                                                          topRight:
+                                                              Radius.circular(
+                                                                  0.0),
+                                                        ),
                                                       ),
                                                     ),
                                                   ].divide(

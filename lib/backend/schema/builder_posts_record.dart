@@ -56,11 +56,6 @@ class BuilderPostsRecord extends FirestoreRecord {
   LatLng? get geoPoint => _geoPoint;
   bool hasGeoPoint() => _geoPoint != null;
 
-  // "photos" field.
-  List<String>? _photos;
-  List<String> get photos => _photos ?? const [];
-  bool hasPhotos() => _photos != null;
-
   // "created_time" field.
   DateTime? _createdTime;
   DateTime? get createdTime => _createdTime;
@@ -71,6 +66,16 @@ class BuilderPostsRecord extends FirestoreRecord {
   DateTime? get updatedTime => _updatedTime;
   bool hasUpdatedTime() => _updatedTime != null;
 
+  // "owner_ref" field.
+  DocumentReference? _ownerRef;
+  DocumentReference? get ownerRef => _ownerRef;
+  bool hasOwnerRef() => _ownerRef != null;
+
+  // "builder_post_photo" field.
+  String? _builderPostPhoto;
+  String get builderPostPhoto => _builderPostPhoto ?? '';
+  bool hasBuilderPostPhoto() => _builderPostPhoto != null;
+
   void _initializeFields() {
     _userId = snapshotData['user_id'] as String?;
     _userName = snapshotData['user_name'] as String?;
@@ -80,9 +85,10 @@ class BuilderPostsRecord extends FirestoreRecord {
     _tags = getDataList(snapshotData['tags']);
     _locationLabel = snapshotData['location_label'] as String?;
     _geoPoint = snapshotData['geo_point'] as LatLng?;
-    _photos = getDataList(snapshotData['photos']);
     _createdTime = snapshotData['created_time'] as DateTime?;
     _updatedTime = snapshotData['updated_time'] as DateTime?;
+    _ownerRef = snapshotData['owner_ref'] as DocumentReference?;
+    _builderPostPhoto = snapshotData['builder_post_photo'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -129,6 +135,8 @@ Map<String, dynamic> createBuilderPostsRecordData({
   LatLng? geoPoint,
   DateTime? createdTime,
   DateTime? updatedTime,
+  DocumentReference? ownerRef,
+  String? builderPostPhoto,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -141,6 +149,8 @@ Map<String, dynamic> createBuilderPostsRecordData({
       'geo_point': geoPoint,
       'created_time': createdTime,
       'updated_time': updatedTime,
+      'owner_ref': ownerRef,
+      'builder_post_photo': builderPostPhoto,
     }.withoutNulls,
   );
 
@@ -162,9 +172,10 @@ class BuilderPostsRecordDocumentEquality
         listEquality.equals(e1?.tags, e2?.tags) &&
         e1?.locationLabel == e2?.locationLabel &&
         e1?.geoPoint == e2?.geoPoint &&
-        listEquality.equals(e1?.photos, e2?.photos) &&
         e1?.createdTime == e2?.createdTime &&
-        e1?.updatedTime == e2?.updatedTime;
+        e1?.updatedTime == e2?.updatedTime &&
+        e1?.ownerRef == e2?.ownerRef &&
+        e1?.builderPostPhoto == e2?.builderPostPhoto;
   }
 
   @override
@@ -177,9 +188,10 @@ class BuilderPostsRecordDocumentEquality
         e?.tags,
         e?.locationLabel,
         e?.geoPoint,
-        e?.photos,
         e?.createdTime,
-        e?.updatedTime
+        e?.updatedTime,
+        e?.ownerRef,
+        e?.builderPostPhoto
       ]);
 
   @override

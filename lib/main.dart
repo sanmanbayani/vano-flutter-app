@@ -7,9 +7,9 @@ import 'auth/firebase_auth/firebase_user_provider.dart';
 import 'auth/firebase_auth/auth_util.dart';
 
 import 'backend/firebase/firebase_config.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:floating_bottom_navigation_bar/floating_bottom_navigation_bar.dart';
 import 'index.dart';
 import 'flutter_flow/revenue_cat_util.dart' as revenue_cat;
 
@@ -153,68 +153,154 @@ class _NavBarPageState extends State<NavBarPage> {
   Widget build(BuildContext context) {
     final tabs = {
       'AccountPage': AccountPageWidget(),
-      'HomePage': HomePageWidget(),
       'InterestsPage': InterestsPageWidget(),
+      'HomePage': HomePageWidget(),
       'MessagesListPage': MessagesListPageWidget(),
       'BuilderHelpFeedPage': BuilderHelpFeedPageWidget(),
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
+    final MediaQueryData queryData = MediaQuery.of(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: !widget.disableResizeToAvoidBottomInset,
-      body: _currentPage ?? tabs[_currentPageName],
-      bottomNavigationBar: BottomNavigationBar(
+      body: MediaQuery(
+          data: queryData
+              .removeViewInsets(removeBottom: true)
+              .removeViewPadding(removeBottom: true),
+          child: _currentPage ?? tabs[_currentPageName]!),
+      extendBody: true,
+      bottomNavigationBar: FloatingNavbar(
         currentIndex: currentIndex,
         onTap: (i) => safeSetState(() {
           _currentPage = null;
           _currentPageName = tabs.keys.toList()[i];
         }),
-        backgroundColor: Colors.black,
-        selectedItemColor: FlutterFlowTheme.of(context).primary,
-        unselectedItemColor: FlutterFlowTheme.of(context).secondaryText,
-        showSelectedLabels: true,
-        showUnselectedLabels: true,
-        type: BottomNavigationBarType.fixed,
-        items: <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.person_rounded,
-              size: 24.0,
+        backgroundColor: Color(0xE5171717),
+        selectedItemColor: Color(0xFF5B4CFF),
+        unselectedItemColor: Color(0xFFD8D8D8),
+        selectedBackgroundColor: Color(0x00000000),
+        borderRadius: 50.0,
+        itemBorderRadius: 8.0,
+        margin: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 10.0),
+        padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+        width: MediaQuery.sizeOf(context).width * 0.95,
+        elevation: 5.0,
+        items: [
+          FloatingNavbarItem(
+            customWidget: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.person_rounded,
+                  color:
+                      currentIndex == 0 ? Color(0xFF5B4CFF) : Color(0xFFD8D8D8),
+                  size: 24.0,
+                ),
+                Text(
+                  'Profile',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: currentIndex == 0
+                        ? Color(0xFF5B4CFF)
+                        : Color(0xFFD8D8D8),
+                    fontSize: 11.0,
+                  ),
+                ),
+              ],
             ),
-            label: 'Profile',
-            tooltip: '',
           ),
-          BottomNavigationBarItem(
-            icon: FaIcon(
-              FontAwesomeIcons.circleNotch,
-              size: 24.0,
+          FloatingNavbarItem(
+            customWidget: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.people_outline,
+                  color:
+                      currentIndex == 1 ? Color(0xFF5B4CFF) : Color(0xFFD8D8D8),
+                  size: 24.0,
+                ),
+                Text(
+                  'Interests',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: currentIndex == 1
+                        ? Color(0xFF5B4CFF)
+                        : Color(0xFFD8D8D8),
+                    fontSize: 11.0,
+                  ),
+                ),
+              ],
             ),
-            label: 'Discover',
-            tooltip: '',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.people_outline,
-              size: 24.0,
+          FloatingNavbarItem(
+            customWidget: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  FontAwesomeIcons.circleNotch,
+                  color:
+                      currentIndex == 2 ? Color(0xFF5B4CFF) : Color(0xFFD8D8D8),
+                  size: 24.0,
+                ),
+                Text(
+                  'Discover',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: currentIndex == 2
+                        ? Color(0xFF5B4CFF)
+                        : Color(0xFFD8D8D8),
+                    fontSize: 11.0,
+                  ),
+                ),
+              ],
             ),
-            label: 'Interests',
-            tooltip: '',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.chat_bubble_outline_sharp,
-              size: 24.0,
+          FloatingNavbarItem(
+            customWidget: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.chat_bubble_outline_sharp,
+                  color:
+                      currentIndex == 3 ? Color(0xFF5B4CFF) : Color(0xFFD8D8D8),
+                  size: 24.0,
+                ),
+                Text(
+                  'Messages',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: currentIndex == 3
+                        ? Color(0xFF5B4CFF)
+                        : Color(0xFFD8D8D8),
+                    fontSize: 11.0,
+                  ),
+                ),
+              ],
             ),
-            label: 'Messages',
-            tooltip: '',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.build,
-              size: 24.0,
+          FloatingNavbarItem(
+            customWidget: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.build,
+                  color:
+                      currentIndex == 4 ? Color(0xFF5B4CFF) : Color(0xFFD8D8D8),
+                  size: 24.0,
+                ),
+                Text(
+                  'Van Builder',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: currentIndex == 4
+                        ? Color(0xFF5B4CFF)
+                        : Color(0xFFD8D8D8),
+                    fontSize: 11.0,
+                  ),
+                ),
+              ],
             ),
-            label: 'Builder Help',
-            tooltip: '',
           )
         ],
       ),

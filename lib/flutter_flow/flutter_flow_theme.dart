@@ -32,6 +32,9 @@ abstract class FlutterFlowTheme {
   late Color error;
   late Color info;
 
+  late Color backgroundFill;
+  late Color pillsDeselected;
+
   @Deprecated('Use displaySmallFamily instead')
   String get title1Family => displaySmallFamily;
   @Deprecated('Use displaySmall instead')
@@ -134,6 +137,9 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color warning = const Color(0xFFF9CF58);
   late Color error = const Color(0xFFFF5963);
   late Color info = const Color(0xFFFFFFFF);
+
+  late Color backgroundFill = const Color(0xFF020202);
+  late Color pillsDeselected = const Color(0xFF131313);
 }
 
 abstract class Typography {

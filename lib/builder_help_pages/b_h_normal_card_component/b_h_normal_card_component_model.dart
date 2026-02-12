@@ -1,3 +1,4 @@
+import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'b_h_normal_card_component_widget.dart' show BHNormalCardComponentWidget;
@@ -8,6 +9,12 @@ class BHNormalCardComponentModel
   ///  Local state fields for this component.
 
   DocumentReference? postRef;
+
+  String? chatKey;
+
+  DocumentReference? ownerRef;
+
+  BuilderPostsRecord? postDoc;
 
   ///  State fields for stateful widgets in this component.
 
