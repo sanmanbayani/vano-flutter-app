@@ -218,27 +218,27 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                       builder: (context) => Text(
                                         '${valueOrDefault(currentUserDocument?.travelMode, '')}, ${() {
                                           if (valueOrDefault(
-                                                  currentUserDocument
-                                                      ?.travelMode,
-                                                  '') ==
-                                              'Van') {
+                                                      currentUserDocument
+                                                          ?.travelMode,
+                                                      '') !=
+                                                  '') {
                                             return valueOrDefault(
                                                 currentUserDocument?.vanType,
                                                 '');
                                           } else if (valueOrDefault(
-                                                  currentUserDocument
-                                                      ?.travelMode,
-                                                  '') ==
-                                              'Converted Bus') {
+                                                      currentUserDocument
+                                                          ?.travelMode,
+                                                      '') !=
+                                                  '') {
                                             return valueOrDefault(
                                                 currentUserDocument
                                                     ?.convertedBusType,
                                                 '');
                                           } else if (valueOrDefault(
-                                                  currentUserDocument
-                                                      ?.travelMode,
-                                                  '') ==
-                                              'Car + Tent') {
+                                                      currentUserDocument
+                                                          ?.travelMode,
+                                                      '') !=
+                                                  '') {
                                             return valueOrDefault(
                                                 currentUserDocument
                                                     ?.carTentType,
@@ -530,10 +530,8 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                           _model.choiceChipsValueController1 ??=
                                               FormFieldController<List<String>>(
                                         (currentUserDocument?.intent
-                                                    .toList() ??
-                                                [])
-                                            .sortedList(
-                                                keyOf: (e) => e, desc: false),
+                                                .toList() ??
+                                            []),
                                       ),
                                       wrapped: true,
                                     ),
@@ -813,10 +811,8 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                           _model.choiceChipsValueController3 ??=
                                               FormFieldController<List<String>>(
                                         (currentUserDocument?.activities
-                                                    .toList() ??
-                                                [])
-                                            .sortedList(
-                                                keyOf: (e) => e, desc: false),
+                                                .toList() ??
+                                            []),
                                       ),
                                       wrapped: true,
                                     ),
@@ -1012,8 +1008,8 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                           child: ClipRRect(
                                             borderRadius:
                                                 BorderRadius.circular(40.0),
-                                            child: Image.network(
-                                              'https://images.unsplash.com/photo-1456066775592-f14f4ea694a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzAzMTYwNzB8&ixlib=rb-4.1.0&q=80&w=1080',
+                                            child: Image.asset(
+                                              'assets/images/Voyager_badge.png',
                                               width: double.infinity,
                                               height: double.infinity,
                                               fit: BoxFit.cover,
@@ -1033,7 +1029,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                       .override(
                                                         font: GoogleFonts.inter(
                                                           fontWeight:
-                                                              FontWeight.w600,
+                                                              FontWeight.normal,
                                                           fontStyle:
                                                               FlutterFlowTheme.of(
                                                                       context)
@@ -1043,44 +1039,11 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         color: Colors.white,
                                                         letterSpacing: 0.0,
                                                         fontWeight:
-                                                            FontWeight.w600,
+                                                            FontWeight.normal,
                                                         fontStyle:
                                                             FlutterFlowTheme.of(
                                                                     context)
                                                                 .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                            ),
-                                            Text(
-                                              '5+ countries',
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .override(
-                                                        font: GoogleFonts.inter(
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontStyle,
-                                                        ),
-                                                        color:
-                                                            Color(0xFF999999),
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
                                                                 .fontStyle,
                                                       ),
                                             ),
@@ -1103,8 +1066,8 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                           child: ClipRRect(
                                             borderRadius:
                                                 BorderRadius.circular(40.0),
-                                            child: Image.network(
-                                              'https://images.unsplash.com/photo-1563894735-4575f7f69f11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzAzMTYwNzB8&ixlib=rb-4.1.0&q=80&w=1080',
+                                            child: Image.asset(
+                                              'assets/images/World_romer_badge.png',
                                               width: double.infinity,
                                               height: double.infinity,
                                               fit: BoxFit.cover,
@@ -1124,7 +1087,7 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                       .override(
                                                         font: GoogleFonts.inter(
                                                           fontWeight:
-                                                              FontWeight.w600,
+                                                              FontWeight.normal,
                                                           fontStyle:
                                                               FlutterFlowTheme.of(
                                                                       context)
@@ -1134,44 +1097,11 @@ class _ProfileViewPageWidgetState extends State<ProfileViewPageWidget> {
                                                         color: Colors.white,
                                                         letterSpacing: 0.0,
                                                         fontWeight:
-                                                            FontWeight.w600,
+                                                            FontWeight.normal,
                                                         fontStyle:
                                                             FlutterFlowTheme.of(
                                                                     context)
                                                                 .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                            ),
-                                            Text(
-                                              '10+ countries',
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .override(
-                                                        font: GoogleFonts.inter(
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontStyle,
-                                                        ),
-                                                        color:
-                                                            Color(0xFF999999),
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
                                                                 .fontStyle,
                                                       ),
                                             ),

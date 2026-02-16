@@ -71,23 +71,83 @@ class _BuilderHelpMyPostPageWidgetState
               context.pushNamed(BuilderHelpFeedPageWidget.routeName);
             },
           ),
-          title: Text(
-            'My Posts',
-            style: FlutterFlowTheme.of(context).headlineMedium.override(
-                  font: GoogleFonts.interTight(
-                    fontWeight:
-                        FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                    fontStyle:
-                        FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+          title: Column(
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'My Posts',
+                    style: FlutterFlowTheme.of(context).headlineMedium.override(
+                          font: GoogleFonts.interTight(
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .headlineMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .headlineMedium
+                                .fontStyle,
+                          ),
+                          color: Colors.white,
+                          fontSize: 32.0,
+                          letterSpacing: 0.0,
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .headlineMedium
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .headlineMedium
+                              .fontStyle,
+                        ),
                   ),
-                  color: Colors.white,
-                  fontSize: 32.0,
-                  letterSpacing: 0.0,
-                  fontWeight:
-                      FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                  fontStyle:
-                      FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                ),
+                  Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                    child: FFButtonWidget(
+                      onPressed: () async {
+                        context.pushNamed(
+                            BuilderHelpCreatePostPageWidget.routeName);
+                      },
+                      text: 'New Post',
+                      icon: Icon(
+                        Icons.add_rounded,
+                        size: 15.0,
+                      ),
+                      options: FFButtonOptions(
+                        height: 40.0,
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            16.0, 8.0, 16.0, 8.0),
+                        iconAlignment: IconAlignment.start,
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: FlutterFlowTheme.of(context).primary,
+                        textStyle:
+                            FlutterFlowTheme.of(context).titleSmall.override(
+                                  font: GoogleFonts.interTight(
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
+                                  color: Colors.white,
+                                  letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontStyle,
+                                ),
+                        elevation: 0.0,
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
           actions: [],
           centerTitle: false,
@@ -106,115 +166,77 @@ class _BuilderHelpMyPostPageWidgetState
                   Padding(
                     padding:
                         EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        StreamBuilder<List<BuilderPostsRecord>>(
-                          stream: queryBuilderPostsRecord(
-                            queryBuilder: (builderPostsRecord) =>
-                                builderPostsRecord
-                                    .where(
-                                      'user_id',
-                                      isEqualTo: currentUserReference?.id,
-                                    )
-                                    .orderBy('created_time', descending: true),
-                          ),
-                          builder: (context, snapshot) {
-                            // Customize what your widget looks like when it's loading.
-                            if (!snapshot.hasData) {
-                              return Center(
-                                child: SizedBox(
-                                  width: 50.0,
-                                  height: 50.0,
-                                  child: CircularProgressIndicator(
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      FlutterFlowTheme.of(context).primary,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }
-                            List<BuilderPostsRecord>
-                                listViewBuilderPostsRecordList = snapshot.data!;
-
-                            return ListView.separated(
-                              padding: EdgeInsets.zero,
-                              shrinkWrap: true,
-                              scrollDirection: Axis.vertical,
-                              itemCount: listViewBuilderPostsRecordList.length,
-                              separatorBuilder: (_, __) =>
-                                  SizedBox(height: 16.0),
-                              itemBuilder: (context, listViewIndex) {
-                                final listViewBuilderPostsRecord =
-                                    listViewBuilderPostsRecordList[
-                                        listViewIndex];
-                                return BHUserCardComponentWidget(
-                                  key: Key(
-                                      'Keyq6z_${listViewIndex}_of_${listViewBuilderPostsRecordList.length}'),
-                                  postRef: listViewBuilderPostsRecord.reference,
-                                );
-                              },
-                            );
-                          },
-                        ),
-                      ].divide(SizedBox(height: 24.0)),
-                    ),
-                  ),
-                  SafeArea(
-                    child: Container(
-                      height: 100.0,
-                      decoration: BoxDecoration(
-                        color: Color(0xFF0B0B0B),
-                      ),
+                    child: SingleChildScrollView(
                       child: Column(
                         mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
-                                16.0, 0.0, 16.0, 0.0),
-                            child: FFButtonWidget(
-                              onPressed: () async {
-                                context.pushNamed(
-                                    BuilderHelpCreatePostPageWidget.routeName);
-                              },
-                              text: 'Create new post +',
-                              options: FFButtonOptions(
-                                height: 50.0,
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    16.0, 0.0, 16.0, 0.0),
-                                iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
-                                color: FlutterFlowTheme.of(context).primary,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .override(
-                                      font: GoogleFonts.interTight(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
-                                      color: Colors.white,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(8.0),
+                                0.0, 0.0, 0.0, 50.0),
+                            child: StreamBuilder<List<BuilderPostsRecord>>(
+                              stream: queryBuilderPostsRecord(
+                                queryBuilder: (builderPostsRecord) =>
+                                    builderPostsRecord
+                                        .where(
+                                          'user_id',
+                                          isEqualTo: currentUserReference?.id,
+                                        )
+                                        .orderBy('created_time',
+                                            descending: true),
                               ),
+                              builder: (context, snapshot) {
+                                // Customize what your widget looks like when it's loading.
+                                if (!snapshot.hasData) {
+                                  return Center(
+                                    child: SizedBox(
+                                      width: 50.0,
+                                      height: 50.0,
+                                      child: CircularProgressIndicator(
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                          FlutterFlowTheme.of(context).primary,
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                }
+                                List<BuilderPostsRecord>
+                                    listViewBuilderPostsRecordList =
+                                    snapshot.data!;
+
+                                return ListView.separated(
+                                  padding: EdgeInsets.zero,
+                                  shrinkWrap: true,
+                                  scrollDirection: Axis.vertical,
+                                  itemCount:
+                                      listViewBuilderPostsRecordList.length,
+                                  separatorBuilder: (_, __) =>
+                                      SizedBox(height: 16.0),
+                                  itemBuilder: (context, listViewIndex) {
+                                    final listViewBuilderPostsRecord =
+                                        listViewBuilderPostsRecordList[
+                                            listViewIndex];
+                                    return BHUserCardComponentWidget(
+                                      key: Key(
+                                          'Keyq6z_${listViewIndex}_of_${listViewBuilderPostsRecordList.length}'),
+                                      postRef:
+                                          listViewBuilderPostsRecord.reference,
+                                    );
+                                  },
+                                );
+                              },
                             ),
                           ),
-                        ],
+                        ].divide(SizedBox(height: 24.0)),
+                      ),
+                    ),
+                  ),
+                  SafeArea(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Color(0xFF0B0B0B),
                       ),
                     ),
                   ),

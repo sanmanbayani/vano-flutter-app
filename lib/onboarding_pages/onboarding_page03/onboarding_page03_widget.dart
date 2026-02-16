@@ -52,7 +52,7 @@ class _OnboardingPage03WidgetState extends State<OnboardingPage03Widget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Colors.black,
+        backgroundColor: FlutterFlowTheme.of(context).backgroundFill,
         appBar: AppBar(
           backgroundColor: Colors.black,
           automaticallyImplyLeading: false,
@@ -219,7 +219,7 @@ class _OnboardingPage03WidgetState extends State<OnboardingPage03Widget> {
                             .update(createUsersRecordData(
                           travelMode: _model.travelModeChoiceChipsValue,
                         ));
-                        if (_model.localTravelMode == 'Staying') {
+                        if (_model.travelModeChoiceChipsValue == 'Staying') {
                           context.pushNamed(OnboardingPage04Widget.routeName);
                         } else {
                           context.pushNamed(OnboardingPage05Widget.routeName);

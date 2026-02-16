@@ -1460,8 +1460,8 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                               child: ClipRRect(
                                                 borderRadius:
                                                     BorderRadius.circular(40.0),
-                                                child: Image.network(
-                                                  'https://images.unsplash.com/photo-1456066775592-f14f4ea694a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzAzMTYwNzB8&ixlib=rb-4.1.0&q=80&w=1080',
+                                                child: Image.asset(
+                                                  'assets/images/Voyager_badge.png',
                                                   width: double.infinity,
                                                   height: double.infinity,
                                                   fit: BoxFit.cover,
@@ -1499,39 +1499,6 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                                 .fontStyle,
                                                       ),
                                                 ),
-                                                Text(
-                                                  '5+ countries',
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodySmall
-                                                      .override(
-                                                        font: GoogleFonts.inter(
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontStyle,
-                                                        ),
-                                                        color:
-                                                            Color(0xFF999999),
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .fontStyle,
-                                                      ),
-                                                ),
                                               ].divide(SizedBox(height: 2.0)),
                                             ),
                                           ].divide(SizedBox(height: 8.0)),
@@ -1551,8 +1518,8 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                               child: ClipRRect(
                                                 borderRadius:
                                                     BorderRadius.circular(40.0),
-                                                child: Image.network(
-                                                  'https://images.unsplash.com/photo-1563894735-4575f7f69f11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w0NTYyMDF8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzAzMTYwNzB8&ixlib=rb-4.1.0&q=80&w=1080',
+                                                child: Image.asset(
+                                                  'assets/images/World_romer_badge.png',
                                                   width: double.infinity,
                                                   height: double.infinity,
                                                   fit: BoxFit.cover,
@@ -1587,39 +1554,6 @@ class _ProfileEditPageWidgetState extends State<ProfileEditPageWidget> {
                                                             FlutterFlowTheme.of(
                                                                     context)
                                                                 .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                                ),
-                                                Text(
-                                                  '10+ countries',
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodySmall
-                                                      .override(
-                                                        font: GoogleFonts.inter(
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontStyle,
-                                                        ),
-                                                        color:
-                                                            Color(0xFF999999),
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
                                                                 .fontStyle,
                                                       ),
                                                 ),

@@ -326,8 +326,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                         return;
                       }
 
-                      context.goNamedAuth(
-                          SplashPageWidget.routeName, context.mounted);
+                      context.pushNamedAuth(
+                          HomePageWidget.routeName, context.mounted);
                     },
                     text: 'Login',
                     options: FFButtonOptions(

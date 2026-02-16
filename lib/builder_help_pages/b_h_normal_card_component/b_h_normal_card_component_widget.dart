@@ -224,8 +224,8 @@ class _BHNormalCardComponentWidgetState
                   options: containerBuilderPostsRecord.tags
                       .map((label) => ChipData(label))
                       .toList(),
-                  onChanged: (val) => safeSetState(
-                      () => _model.choiceChipsValue = val?.firstOrNull),
+                  onChanged: (val) =>
+                      safeSetState(() => _model.choiceChipsValues = val),
                   selectedChipStyle: ChipStyle(
                     backgroundColor: Color(0xFF202020),
                     textStyle: FlutterFlowTheme.of(context).bodyMedium.override(
@@ -247,6 +247,8 @@ class _BHNormalCardComponentWidgetState
                         ),
                     iconColor: FlutterFlowTheme.of(context).info,
                     iconSize: 16.0,
+                    labelPadding:
+                        EdgeInsetsDirectional.fromSTEB(12.0, 8.0, 12.0, 8.0),
                     elevation: 0.0,
                     borderRadius: BorderRadius.circular(8.0),
                   ),
@@ -271,16 +273,19 @@ class _BHNormalCardComponentWidgetState
                         ),
                     iconColor: FlutterFlowTheme.of(context).secondaryText,
                     iconSize: 16.0,
+                    labelPadding:
+                        EdgeInsetsDirectional.fromSTEB(12.0, 8.0, 12.0, 8.0),
                     elevation: 0.0,
-                    borderRadius: BorderRadius.circular(8.0),
+                    borderRadius: BorderRadius.circular(24.0),
                   ),
                   chipSpacing: 8.0,
                   rowSpacing: 8.0,
-                  multiselect: false,
+                  multiselect: true,
+                  initialized: _model.choiceChipsValues != null,
                   alignment: WrapAlignment.start,
                   controller: _model.choiceChipsValueController ??=
                       FormFieldController<List<String>>(
-                    [],
+                    containerBuilderPostsRecord.tags,
                   ),
                   wrapped: true,
                 ),

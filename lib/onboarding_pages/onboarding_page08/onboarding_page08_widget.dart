@@ -52,7 +52,7 @@ class _OnboardingPage08WidgetState extends State<OnboardingPage08Widget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Colors.black,
+        backgroundColor: FlutterFlowTheme.of(context).backgroundFill,
         appBar: AppBar(
           backgroundColor: Colors.black,
           automaticallyImplyLeading: false,

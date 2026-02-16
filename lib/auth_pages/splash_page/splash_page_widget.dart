@@ -74,20 +74,21 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
         body: SafeArea(
           top: true,
           child: Container(
-            width: double.infinity,
-            height: MediaQuery.sizeOf(context).height * 1.0,
-            child: Stack(
-              children: [
-                Align(
-                  alignment: AlignmentDirectional(0.0, 0.0),
-                  child: InkWell(
-                    splashColor: Colors.transparent,
-                    focusColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    onTap: () async {
-                      context.pushNamed(LoginPageWidget.routeName);
-                    },
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                image: Image.asset(
+                  'assets/images/Splash_screen_bg.png',
+                ).image,
+              ),
+            ),
+            child: Container(
+              width: double.infinity,
+              height: MediaQuery.sizeOf(context).height * 1.0,
+              child: Stack(
+                children: [
+                  Align(
+                    alignment: AlignmentDirectional(0.0, 0.0),
                     child: Column(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -153,7 +154,7 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.inter(
-                                      fontWeight: FontWeight.normal,
+                                      fontWeight: FontWeight.w500,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .fontStyle,
@@ -162,7 +163,7 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
                                         .secondaryBackground,
                                     fontSize: 12.0,
                                     letterSpacing: 0.0,
-                                    fontWeight: FontWeight.normal,
+                                    fontWeight: FontWeight.w500,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
@@ -171,8 +172,8 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
                       ].divide(SizedBox(height: 0.0)),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -62,7 +62,7 @@ class _OnboardingPage02WidgetState extends State<OnboardingPage02Widget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Colors.black,
+        backgroundColor: FlutterFlowTheme.of(context).backgroundFill,
         appBar: AppBar(
           backgroundColor: Colors.black,
           automaticallyImplyLeading: false,

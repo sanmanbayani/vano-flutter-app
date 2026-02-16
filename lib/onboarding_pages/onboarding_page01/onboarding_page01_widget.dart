@@ -89,7 +89,7 @@ class _OnboardingPage01WidgetState extends State<OnboardingPage01Widget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Apply for access',
+                            'Get Started',
                             style: FlutterFlowTheme.of(context)
                                 .displaySmall
                                 .override(
@@ -108,30 +108,25 @@ class _OnboardingPage01WidgetState extends State<OnboardingPage01Widget> {
                                 ),
                           ),
                           Text(
-                            'Vano is a private community for people living on the road. We review every request to keep it safe and intentional.',
+                            'Vano is a private community for people living on the road. We review every account to keep it safe and intentional.',
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   font: GoogleFonts.inter(
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
+                                    fontWeight: FontWeight.w600,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
                                   ),
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryText,
+                                  color: Color(0xFF898989),
                                   letterSpacing: 0.0,
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .fontWeight,
+                                  fontWeight: FontWeight.w600,
                                   fontStyle: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .fontStyle,
                                 ),
                           ),
-                        ].divide(SizedBox(height: 16.0)),
+                        ].divide(SizedBox(height: 8.0)),
                       ),
                       Column(
                         mainAxisSize: MainAxisSize.max,
@@ -210,7 +205,7 @@ class _OnboardingPage01WidgetState extends State<OnboardingPage01Widget> {
                                                     .fontStyle,
                                           ),
                                     ),
-                                  ].divide(SizedBox(height: 8.0)),
+                                  ].divide(SizedBox(height: 4.0)),
                                 ),
                               ),
                             ].divide(SizedBox(width: 16.0)),
@@ -288,7 +283,7 @@ class _OnboardingPage01WidgetState extends State<OnboardingPage01Widget> {
                                                     .fontStyle,
                                           ),
                                     ),
-                                  ].divide(SizedBox(height: 8.0)),
+                                  ].divide(SizedBox(height: 4.0)),
                                 ),
                               ),
                             ].divide(SizedBox(width: 16.0)),
@@ -366,12 +361,12 @@ class _OnboardingPage01WidgetState extends State<OnboardingPage01Widget> {
                                                     .fontStyle,
                                           ),
                                     ),
-                                  ].divide(SizedBox(height: 8.0)),
+                                  ].divide(SizedBox(height: 4.0)),
                                 ),
                               ),
                             ].divide(SizedBox(width: 16.0)),
                           ),
-                        ].divide(SizedBox(height: 40.0)),
+                        ].divide(SizedBox(height: 32.0)),
                       ),
                     ].divide(SizedBox(height: 40.0)),
                   ),
@@ -383,7 +378,7 @@ class _OnboardingPage01WidgetState extends State<OnboardingPage01Widget> {
                         onPressed: () async {
                           context.pushNamed(OnboardingPage02Widget.routeName);
                         },
-                        text: 'Apply for access',
+                        text: 'Continue',
                         icon: Icon(
                           Icons.arrow_forward,
                           size: 20.0,
@@ -392,6 +387,7 @@ class _OnboardingPage01WidgetState extends State<OnboardingPage01Widget> {
                           width: double.infinity,
                           height: 56.0,
                           padding: EdgeInsets.all(8.0),
+                          iconAlignment: IconAlignment.end,
                           iconPadding: EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 0.0),
                           iconColor:
@@ -433,7 +429,7 @@ class _OnboardingPage01WidgetState extends State<OnboardingPage01Widget> {
                                     .bodySmall
                                     .fontStyle,
                               ),
-                              color: FlutterFlowTheme.of(context).secondaryText,
+                              color: Color(0xFF898989),
                               letterSpacing: 0.0,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .bodySmall

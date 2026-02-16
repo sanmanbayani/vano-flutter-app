@@ -557,118 +557,95 @@ class _BuilderHelpCreatePostPageWidgetState
                             ),
                           ].divide(SizedBox(height: 16.0)),
                         ),
-                        AuthUserStreamWidget(
-                          builder: (context) => InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              final selectedMedia =
-                                  await selectMediaWithSourceBottomSheet(
-                                context: context,
-                                allowPhoto: true,
-                              );
-                              if (selectedMedia != null &&
-                                  selectedMedia.every((m) => validateFileFormat(
-                                      m.storagePath, context))) {
-                                safeSetState(() => _model
-                                        .isDataUploading_builderPostPhotoLocal =
-                                    true);
-                                var selectedUploadedFiles = <FFUploadedFile>[];
-
-                                try {
-                                  showUploadMessage(
-                                    context,
-                                    'Uploading file...',
-                                    showLoading: true,
-                                  );
-                                  selectedUploadedFiles = selectedMedia
-                                      .map((m) => FFUploadedFile(
-                                            name: m.storagePath.split('/').last,
-                                            bytes: m.bytes,
-                                            height: m.dimensions?.height,
-                                            width: m.dimensions?.width,
-                                            blurHash: m.blurHash,
-                                            originalFilename:
-                                                m.originalFilename,
-                                          ))
-                                      .toList();
-                                } finally {
-                                  ScaffoldMessenger.of(context)
-                                      .hideCurrentSnackBar();
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            final selectedMedia =
+                                await selectMediaWithSourceBottomSheet(
+                              context: context,
+                              allowPhoto: true,
+                            );
+                            if (selectedMedia != null &&
+                                selectedMedia.every((m) => validateFileFormat(
+                                    m.storagePath, context))) {
+                              safeSetState(() =>
                                   _model.isDataUploading_builderPostPhotoLocal =
-                                      false;
-                                }
-                                if (selectedUploadedFiles.length ==
-                                    selectedMedia.length) {
-                                  safeSetState(() {
-                                    _model.uploadedLocalFile_builderPostPhotoLocal =
-                                        selectedUploadedFiles.first;
-                                  });
-                                  showUploadMessage(context, 'Success!');
-                                } else {
-                                  safeSetState(() {});
-                                  showUploadMessage(
-                                      context, 'Failed to upload data');
-                                  return;
-                                }
+                                      true);
+                              var selectedUploadedFiles = <FFUploadedFile>[];
+
+                              try {
+                                showUploadMessage(
+                                  context,
+                                  'Uploading file...',
+                                  showLoading: true,
+                                );
+                                selectedUploadedFiles = selectedMedia
+                                    .map((m) => FFUploadedFile(
+                                          name: m.storagePath.split('/').last,
+                                          bytes: m.bytes,
+                                          height: m.dimensions?.height,
+                                          width: m.dimensions?.width,
+                                          blurHash: m.blurHash,
+                                          originalFilename: m.originalFilename,
+                                        ))
+                                    .toList();
+                              } finally {
+                                ScaffoldMessenger.of(context)
+                                    .hideCurrentSnackBar();
+                                _model.isDataUploading_builderPostPhotoLocal =
+                                    false;
                               }
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: 200.0,
-                              decoration: BoxDecoration(
-                                color: Color(0xFF1A1A1A),
-                                image: DecorationImage(
-                                  fit: BoxFit.cover,
-                                  image: Image.network(
-                                    valueOrDefault(
-                                        currentUserDocument?.photo1, ''),
-                                  ).image,
-                                ),
-                                borderRadius: BorderRadius.circular(12.0),
-                                border: Border.all(
-                                  color: Color(0xFF333333),
-                                  width: 1.0,
-                                ),
+                              if (selectedUploadedFiles.length ==
+                                  selectedMedia.length) {
+                                safeSetState(() {
+                                  _model.uploadedLocalFile_builderPostPhotoLocal =
+                                      selectedUploadedFiles.first;
+                                });
+                                showUploadMessage(context, 'Success!');
+                              } else {
+                                safeSetState(() {});
+                                showUploadMessage(
+                                    context, 'Failed to upload data');
+                                return;
+                              }
+                            }
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            height: 200.0,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF1A1A1A),
+                              borderRadius: BorderRadius.circular(12.0),
+                              border: Border.all(
+                                color: Color(0xFF333333),
+                                width: 1.0,
                               ),
-                              child: Stack(
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsets.all(16.0),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.max,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        Icon(
-                                          Icons.camera_alt,
-                                          color: Color(0xFF666666),
-                                          size: 32.0,
-                                        ),
-                                        Text(
-                                          'Add photo',
-                                          textAlign: TextAlign.center,
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                font: GoogleFonts.inter(
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                                color: Colors.white,
-                                                letterSpacing: 0.0,
+                            ),
+                            child: Stack(
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.all(16.0),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Icon(
+                                        Icons.camera_alt,
+                                        color: Color(0xFF666666),
+                                        size: 32.0,
+                                      ),
+                                      Text(
+                                        'Add photo',
+                                        textAlign: TextAlign.center,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium
@@ -678,26 +655,36 @@ class _BuilderHelpCreatePostPageWidgetState
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                        ),
-                                      ].divide(SizedBox(height: 8.0)),
+                                              color: Colors.white,
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ].divide(SizedBox(height: 8.0)),
+                                  ),
+                                ),
+                                if ((_model.uploadedLocalFile_builderPostPhotoLocal
+                                            .bytes?.isNotEmpty ??
+                                        false))
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(8.0),
+                                    child: Image.memory(
+                                      _model.uploadedLocalFile_builderPostPhotoLocal
+                                              .bytes ??
+                                          Uint8List.fromList([]),
+                                      width: 366.4,
+                                      height: 200.0,
+                                      fit: BoxFit.cover,
                                     ),
                                   ),
-                                  if ((_model.uploadedLocalFile_builderPostPhotoLocal
-                                              .bytes?.isNotEmpty ??
-                                          false))
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(8.0),
-                                      child: Image.memory(
-                                        _model.uploadedLocalFile_builderPostPhotoLocal
-                                                .bytes ??
-                                            Uint8List.fromList([]),
-                                        width: 366.4,
-                                        height: 200.0,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                ],
-                              ),
+                              ],
                             ),
                           ),
                         ),
@@ -759,7 +746,8 @@ class _BuilderHelpCreatePostPageWidgetState
                         await BuilderPostsRecord.collection.doc().set({
                           ...createBuilderPostsRecordData(
                             userId: currentUserReference?.id,
-                            userName: currentUserDisplayName,
+                            userName: valueOrDefault(
+                                currentUserDocument?.firstName, ''),
                             userPhoto:
                                 valueOrDefault(currentUserDocument?.photo1, ''),
                             title: _model.titleTextFieldTextController.text,
@@ -771,11 +759,11 @@ class _BuilderHelpCreatePostPageWidgetState
                               if (valueOrDefault(
                                       currentUserDocument?.travelMode, '') ==
                                   'Moving') {
-                                return 'Going to ${valueOrDefault(currentUserDocument?.destinationCity, '')}, ${valueOrDefault(currentUserDocument?.destinationState, '')}';
+                                return '${valueOrDefault(currentUserDocument?.destinationCity, '')}, ${valueOrDefault(currentUserDocument?.destinationState, '')}';
                               } else if (valueOrDefault(
                                       currentUserDocument?.travelMode, '') ==
                                   'Staying') {
-                                return 'Staying at ${valueOrDefault(currentUserDocument?.currentCity, '')}, ${valueOrDefault(currentUserDocument?.currentState, '')}';
+                                return '${valueOrDefault(currentUserDocument?.currentCity, '')}, ${valueOrDefault(currentUserDocument?.currentState, '')}';
                               } else {
                                 return 'Currently not travelling';
                               }

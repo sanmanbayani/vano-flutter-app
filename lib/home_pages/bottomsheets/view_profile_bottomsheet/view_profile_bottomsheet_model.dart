@@ -7,24 +7,17 @@ class ViewProfileBottomsheetModel
     extends FlutterFlowModel<ViewProfileBottomsheetWidget> {
   ///  State fields for stateful widgets in this component.
 
-  // State field(s) for ChoiceChips widget.
-  FormFieldController<List<String>>? choiceChipsValueController1;
-  String? get choiceChipsValue1 =>
-      choiceChipsValueController1?.value?.firstOrNull;
-  set choiceChipsValue1(String? val) =>
-      choiceChipsValueController1?.value = val != null ? [val] : [];
-  // State field(s) for ChoiceChips widget.
-  FormFieldController<List<String>>? choiceChipsValueController2;
-  String? get choiceChipsValue2 =>
-      choiceChipsValueController2?.value?.firstOrNull;
-  set choiceChipsValue2(String? val) =>
-      choiceChipsValueController2?.value = val != null ? [val] : [];
-  // State field(s) for ChoiceChips widget.
-  FormFieldController<List<String>>? choiceChipsValueController3;
-  String? get choiceChipsValue3 =>
-      choiceChipsValueController3?.value?.firstOrNull;
-  set choiceChipsValue3(String? val) =>
-      choiceChipsValueController3?.value = val != null ? [val] : [];
+  // State field(s) for IntentChips widget.
+  FormFieldController<List<String>>? intentChipsValueController;
+  List<String>? get intentChipsValues => intentChipsValueController?.value;
+  set intentChipsValues(List<String>? val) =>
+      intentChipsValueController?.value = val;
+  // State field(s) for LivingModeChips widget.
+  FormFieldController<List<String>>? livingModeChipsValueController;
+  String? get livingModeChipsValue =>
+      livingModeChipsValueController?.value?.firstOrNull;
+  set livingModeChipsValue(String? val) =>
+      livingModeChipsValueController?.value = val != null ? [val] : [];
 
   @override
   void initState(BuildContext context) {}

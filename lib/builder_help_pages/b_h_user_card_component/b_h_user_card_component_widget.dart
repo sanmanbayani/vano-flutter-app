@@ -171,7 +171,7 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.0),
                   child: Image.network(
-                    'https://picsum.photos/seed/439/600',
+                    containerBuilderPostsRecord.builderPostPhoto,
                     width: 200.0,
                     height: 200.0,
                     fit: BoxFit.cover,
@@ -250,6 +250,8 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                         ),
                     iconColor: FlutterFlowTheme.of(context).info,
                     iconSize: 16.0,
+                    labelPadding:
+                        EdgeInsetsDirectional.fromSTEB(12.0, 8.0, 12.0, 8.0),
                     elevation: 0.0,
                     borderRadius: BorderRadius.circular(8.0),
                   ),
@@ -274,8 +276,10 @@ class _BHUserCardComponentWidgetState extends State<BHUserCardComponentWidget> {
                         ),
                     iconColor: FlutterFlowTheme.of(context).secondaryText,
                     iconSize: 16.0,
+                    labelPadding:
+                        EdgeInsetsDirectional.fromSTEB(12.0, 8.0, 12.0, 8.0),
                     elevation: 0.0,
-                    borderRadius: BorderRadius.circular(8.0),
+                    borderRadius: BorderRadius.circular(24.0),
                   ),
                   chipSpacing: 8.0,
                   rowSpacing: 8.0,
